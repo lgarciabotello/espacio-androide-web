@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Espacio Androide · Láminas ilustradas</title>
+<meta name="description" content="Láminas de planetas, lunas y estrellas dibujadas en iPad por Espacio Androide. Impresas en papel de algodón y enviadas en 48 h.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon-180.png">
+<meta property="og:title" content="Espacio Androide · Láminas ilustradas">
+<meta property="og:description" content="Láminas que vienen del espacio, dibujadas en iPad.">
+<meta property="og:image" content="/assets/logo/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap">
+<style>
+/* Tienda de láminas: cabecera crema, cuadrícula de tarjetas 4:5, mucho aire. Tokens del manual de identidad. */
+:root{
+  --crema:#FBF5EF; --crema-elevada:#FFFFFF; --ciruela:#3E2D63; --ciruela-suave:#6B5C88;
+  --rosa-estrella:#E86FA8; --rosa-texto:#B8407A; --lila:#DDD3F2; --turquesa:#A3E1DB;
+  --rosa-palido:#F6E6EF; --linea:#E6DCEC; --boton-fondo:var(--ciruela); --boton-texto:var(--crema);
+  --foco:#B8407A;
+  --sombra-tarjeta:0 1px 2px rgba(62,45,99,.06),0 8px 24px rgba(62,45,99,.08);
+  --marca:"Outfit","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:40px;--s6:64px;
+  --r-sm:6px;--r-md:14px;--r-pill:999px;
+  --ancho:1180px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --crema:#1E1730;--crema-elevada:#2A2140;--ciruela:#F4EEFA;--ciruela-suave:#BBAED3;--rosa-estrella:#F08BBB;
+  --rosa-texto:#F5A3C9;--lila:#3A2F57;--turquesa:#2D5E5C;--rosa-palido:#3A2440;--linea:#3E3358;--foco:#F5A3C9;
+  --sombra-tarjeta:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --crema:#1E1730;--crema-elevada:#2A2140;--ciruela:#F4EEFA;--ciruela-suave:#BBAED3;--rosa-estrella:#F08BBB;
+  --rosa-texto:#F5A3C9;--lila:#3A2F57;--turquesa:#2D5E5C;--rosa-palido:#3A2440;--linea:#3E3358;--foco:#F5A3C9;
+  --sombra-tarjeta:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+body{background:var(--crema);color:var(--ciruela);font-family:var(--marca);font-weight:300;font-size:16px;line-height:26px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--foco);outline-offset:2px}
+h1,h2,h3{font-weight:400;margin:0;text-wrap:balance}
+p{margin:0}
+.contenedor{max-width:var(--ancho);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.etiqueta{font-size:13px;line-height:16px;font-weight:400;letter-spacing:.26em;text-transform:uppercase}
+.display{font-size:clamp(36px,6vw,56px);line-height:1.08;font-weight:300;letter-spacing:.01em}
+.titulo{font-size:clamp(26px,3.4vw,32px);line-height:1.2}
+.subtitulo{font-size:20px;line-height:28px}
+.pequeno{font-size:14px;line-height:22px;font-weight:400}
+.suave{color:var(--ciruela-suave)}
+.precio{font-size:18px;line-height:24px;font-weight:500;font-variant-numeric:tabular-nums}
+
+/* Logo según tema */
+.logo-oscuro{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .logo-claro{display:none}:root:not([data-theme="light"]) .logo-oscuro{display:block}}
+:root[data-theme="dark"] .logo-claro{display:none}
+:root[data-theme="dark"] .logo-oscuro{display:block}
+
+/* Aviso de vista previa */
+.aviso-demo{background:var(--ciruela);color:var(--crema);text-align:center;padding-block:8px}
+.aviso-demo p{font-size:13px;line-height:18px;font-weight:400}
+
+/* Cabecera */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--crema)}
+.banda-envio{background:var(--rosa-palido);height:32px;display:flex;align-items:center;justify-content:center}
+.banda-envio .etiqueta{font-size:11px;letter-spacing:.22em}
+header.cabecera{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--crema);border-bottom:1px solid var(--linea)}
+.cabecera .contenedor{height:72px;display:flex;align-items:center;gap:var(--s4)}
+.cabecera .marca{display:flex;align-items:center;flex:0 0 auto}
+.cabecera .marca .completo img{height:30px;width:auto}
+.cabecera .marca .iso img{height:40px;width:auto}
+.cabecera .marca .iso{display:none}
+nav.menu{display:flex;gap:var(--s4);margin-left:auto}
+nav.menu a{text-decoration:none;position:relative;padding-block:8px}
+nav.menu a[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:-6px;width:9px;height:9px;transform:translateX(-50%);background:var(--rosa-estrella);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.boton-carrito{display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--ciruela);cursor:pointer;padding:8px;border-radius:var(--r-pill);font:inherit;text-decoration:none}
+.boton-carrito svg{width:22px;height:22px}
+.contador{min-width:22px;height:22px;padding:0 6px;border-radius:var(--r-pill);background:var(--ciruela);color:var(--crema);font-size:12px;font-weight:500;line-height:22px;text-align:center}
+.boton-menu{display:none;background:none;border:0;color:var(--ciruela);padding:8px;cursor:pointer}
+.boton-menu svg{width:24px;height:24px}
+@media (max-width:760px){
+  .cabecera .contenedor{height:60px;gap:var(--s2)}
+  .cabecera .marca .completo{display:none}
+  .cabecera .marca .iso{display:block}
+  nav.menu{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;gap:0;background:var(--crema);border-bottom:1px solid var(--linea);padding:var(--s2) max(16px,env(safe-area-inset-right,0px)) var(--s3) max(16px,env(safe-area-inset-left,0px))}
+  nav.menu.abierto{display:flex}
+  nav.menu a{padding-block:12px}
+  nav.menu a[aria-current="page"]::after{left:auto;right:0;top:50%;bottom:auto;transform:translateY(-50%)}
+  .boton-menu{display:block;margin-left:auto}
+}
+
+/* Botones */
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);border-radius:var(--r-pill);padding:12px var(--s4);font-family:var(--marca);font-size:13px;line-height:16px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1.5px solid var(--ciruela);transition:opacity .15s,background .15s}
+.boton.principal{background:var(--boton-fondo);color:var(--boton-texto)}
+.boton.principal:hover{opacity:.88}
+.boton.secundario{background:transparent;color:var(--ciruela)}
+.boton.secundario:hover{background:var(--lila)}
+.boton[disabled]{opacity:.45;cursor:not-allowed}
+
+main{min-height:60vh}
+section{padding-block:var(--s6)}
+.encabezado-seccion{display:flex;align-items:end;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s5)}
+.encabezado-seccion .etiqueta{display:block;margin-bottom:var(--s2);color:var(--ciruela-suave)}
+
+/* Portada */
+.portada{padding-block:var(--s6);overflow-x:clip}
+.portada .contenedor{display:grid;grid-template-columns:1.05fr 1fr;gap:var(--s5);align-items:center}
+.portada .texto{display:flex;flex-direction:column;gap:var(--s4);min-width:0}
+.portada .texto p.cuerpo{max-width:46ch;color:var(--ciruela-suave)}
+.portada .acciones{display:flex;gap:var(--s3);flex-wrap:wrap}
+.portada .obra{position:relative;text-decoration:none;color:inherit;max-width:460px;justify-self:center;width:100%}
+.portada .obra .lienzo{border-radius:var(--r-md);overflow:hidden;aspect-ratio:4/5;max-width:100%}
+.portada .obra svg.orbita{position:absolute;inset:-8% -12%;width:124%;height:116%;pointer-events:none;overflow:visible}
+.portada .pie-obra{margin-top:var(--s3);text-align:center}
+@media (max-width:820px){.portada .contenedor{grid-template-columns:1fr}.portada .obra{max-width:340px}}
+
+/* Ventajas */
+.ventajas{background:var(--lila);padding-block:var(--s5)}
+.ventajas ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
+.ventajas li{display:flex;gap:var(--s3);align-items:flex-start}
+.ventajas svg{flex:0 0 24px;width:24px;height:24px;margin-top:2px}
+.ventajas strong{display:block;font-weight:400;font-size:18px}
+@media (max-width:760px){.ventajas ul{grid-template-columns:1fr}}
+
+/* Filtros */
+.filtros{display:flex;gap:var(--s2);flex-wrap:wrap}
+.filtro{border:1px solid var(--linea);background:var(--crema-elevada);color:var(--ciruela);border-radius:var(--r-pill);padding:8px 16px;font-family:var(--marca);font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.filtro[aria-pressed="true"]{background:var(--ciruela);color:var(--crema);border-color:var(--ciruela)}
+
+/* Cuadrícula de láminas */
+.cuadricula{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}
+@media (max-width:980px){.cuadricula{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.cuadricula{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}}
+.tarjeta{display:flex;flex-direction:column;background:var(--crema-elevada);border:1px solid var(--linea);border-radius:var(--r-md);text-decoration:none;color:inherit;overflow:hidden;transition:box-shadow .2s}
+.tarjeta:hover{box-shadow:var(--sombra-tarjeta)}
+.tarjeta .imagen{position:relative;aspect-ratio:4/5;max-width:100%}
+.tarjeta .imagen svg{display:block;width:100%;height:100%}
+.sello{position:absolute;top:12px;left:12px;background:var(--turquesa);color:var(--ciruela);border-radius:var(--r-pill);padding:5px 10px;font-size:11px;line-height:14px;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+.marca-ejemplo{position:absolute;right:10px;bottom:10px;background:rgba(251,245,239,.9);color:#3E2D63;border-radius:var(--r-pill);padding:3px 9px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+.tarjeta .info{padding:var(--s3);display:flex;flex-direction:column;gap:4px;flex:1}
+.tarjeta .info .subtitulo{font-size:18px;line-height:24px}
+.tarjeta .info .precio{margin-top:auto;padding-top:var(--s2)}
+@media (max-width:700px){.tarjeta .info{padding:12px}.tarjeta .info .subtitulo{font-size:16px;line-height:22px}}
+
+/* Colecciones */
+.colecciones{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.coleccion{border-radius:var(--r-md);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3);text-decoration:none;color:var(--ciruela);min-height:220px;position:relative;overflow:hidden}
+.coleccion.lila{background:var(--lila)}
+.coleccion.turquesa{background:var(--turquesa)}
+.coleccion .boton{align-self:flex-start;margin-top:auto}
+.coleccion p{max-width:36ch}
+@media (max-width:700px){.colecciones{grid-template-columns:1fr}.coleccion{padding:var(--s4)}}
+
+/* Newsletter */
+.boletin{background:var(--rosa-palido);border-radius:var(--r-md);padding:var(--s5);display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);align-items:center}
+.boletin form{display:flex;gap:var(--s2);flex-wrap:wrap}
+.campo{flex:1 1 200px;min-width:0;border:1px solid var(--linea);background:var(--crema-elevada);color:var(--ciruela);border-radius:var(--r-sm);padding:12px 14px;font-family:var(--marca);font-size:16px;font-weight:300}
+textarea.campo{min-height:140px;resize:vertical;width:100%}
+@media (max-width:760px){.boletin{grid-template-columns:1fr;padding:var(--s4)}}
+
+/* Ficha */
+.migas{padding-top:var(--s4)}
+.migas a{color:var(--ciruela-suave);text-decoration:none}
+.ficha{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--s6);padding-block:var(--s4) var(--s6)}
+.ficha .galeria{display:flex;flex-direction:column;gap:var(--s3);min-width:0}
+.ficha .principal-img{position:relative;border-radius:var(--r-md);overflow:hidden;aspect-ratio:4/5;max-width:100%}
+.ficha .principal-img svg{width:100%;height:100%;display:block}
+.miniaturas{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.miniatura{position:relative;aspect-ratio:1/1;border-radius:var(--r-md);overflow:hidden;background:var(--crema-elevada);border:1px solid var(--linea);display:flex;align-items:center;justify-content:center;color:var(--ciruela-suave)}
+.miniatura svg{width:100%;height:100%;display:block}
+.ficha .detalle{display:flex;flex-direction:column;gap:var(--s4);min-width:0}
+.ficha .detalle h1{font-size:clamp(28px,3.4vw,36px);line-height:1.2;font-weight:400}
+.opciones{display:flex;gap:var(--s2);flex-wrap:wrap;border:0;padding:0;margin:0}
+.opciones legend{margin-bottom:var(--s2);color:var(--ciruela-suave)}
+.opcion input{position:absolute;opacity:0;pointer-events:none}
+.opcion span{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--linea);background:var(--crema-elevada);border-radius:var(--r-md);padding:10px 18px;cursor:pointer;min-width:92px}
+.opcion span small{font-size:12px;color:var(--ciruela-suave);font-weight:400}
+.opcion input:checked + span{border-color:var(--ciruela);box-shadow:inset 0 0 0 1px var(--ciruela)}
+.opcion input:focus-visible + span{outline:2px solid var(--foco);outline-offset:2px}
+.fila-compra{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap}
+.cantidad{display:inline-flex;align-items:center;border:1px solid var(--linea);border-radius:var(--r-pill);background:var(--crema-elevada)}
+.cantidad button{background:none;border:0;color:var(--ciruela);width:40px;height:44px;font-size:18px;cursor:pointer;border-radius:var(--r-pill)}
+.cantidad output{min-width:28px;text-align:center;font-variant-numeric:tabular-nums;font-weight:400}
+.datos{list-style:none;margin:0;padding:var(--s4) 0 0;border-top:1px solid var(--linea);display:flex;flex-direction:column;gap:var(--s2)}
+.datos li{display:flex;gap:var(--s2);align-items:flex-start}
+.datos svg{flex:0 0 20px;width:20px;height:20px;margin-top:3px}
+@media (max-width:860px){.ficha{grid-template-columns:1fr;gap:var(--s5)}}
+
+/* Carrito */
+.carrito{display:grid;grid-template-columns:1.6fr 1fr;gap:var(--s5);align-items:start}
+.lineas{list-style:none;margin:0;padding:0;border-top:1px solid var(--linea)}
+.linea{display:grid;grid-template-columns:96px 1fr auto;gap:var(--s3);padding-block:var(--s3);border-bottom:1px solid var(--linea);align-items:center}
+.linea .mini{position:relative;width:96px;aspect-ratio:4/5;border-radius:10px;overflow:hidden}
+.linea .mini svg{width:100%;height:100%;display:block}
+.linea .acciones-linea{display:flex;gap:var(--s3);align-items:center;margin-top:var(--s2);flex-wrap:wrap}
+.quitar{background:none;border:0;color:var(--rosa-texto);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:4px 0}
+.resumen{background:var(--crema-elevada);border:1px solid var(--linea);border-radius:var(--r-md);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3);position:sticky;top:96px}
+.resumen dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:var(--s2) var(--s3)}
+.resumen dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:400}
+.resumen .total{border-top:1px solid var(--linea);padding-top:var(--s3);font-size:18px}
+.resumen .total dd{font-weight:500}
+.progreso{height:6px;border-radius:var(--r-pill);background:var(--rosa-palido);overflow:hidden}
+.progreso i{display:block;height:100%;background:var(--ciruela);border-radius:var(--r-pill)}
+.nota{background:var(--rosa-palido);border-radius:var(--r-md);padding:var(--s3);font-size:14px;line-height:22px;font-weight:400}
+.vacio{text-align:center;padding-block:var(--s6);display:flex;flex-direction:column;gap:var(--s3);align-items:center}
+@media (max-width:860px){.carrito{grid-template-columns:1fr}.resumen{position:static}.linea{grid-template-columns:72px 1fr;}.linea .mini{width:72px}.linea .precio-linea{grid-column:2}}
+
+/* Sobre mí / contacto */
+.dos-col{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:center}
+.dos-col .texto{display:flex;flex-direction:column;gap:var(--s3);min-width:0;max-width:60ch}
+.retrato{aspect-ratio:4/5;border-radius:var(--r-md);overflow:hidden;max-width:420px;width:100%;justify-self:center;position:relative}
+.retrato svg{width:100%;height:100%;display:block}
+.form-contacto{display:flex;flex-direction:column;gap:var(--s3)}
+.form-contacto label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:400}
+.form-contacto .campo{width:100%;flex:none}
+.form-contacto .con-euro .campo{flex:1 1 auto}
+.mensaje-ok{background:var(--turquesa);color:var(--ciruela);border-radius:var(--r-md);padding:var(--s3)}
+.faq details{border-bottom:1px solid var(--linea);padding-block:var(--s3)}
+.faq summary{cursor:pointer;font-size:18px;font-weight:400;list-style:none;display:flex;justify-content:space-between;gap:var(--s3)}
+.faq summary::after{content:"+";font-weight:300}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:var(--s2);color:var(--ciruela-suave);max-width:65ch}
+@media (max-width:860px){.dos-col{grid-template-columns:1fr;gap:var(--s5)}}
+
+/* Pie */
+footer.pie{border-top:1px solid var(--linea);padding-block:var(--s5);margin-top:var(--s5)}
+footer.pie .contenedor{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:var(--s4)}
+footer.pie img{height:72px;width:auto}
+footer.pie ul{list-style:none;margin:var(--s2) 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+footer.pie a{text-decoration:none}
+footer.pie a:hover{color:var(--rosa-texto)}
+footer.pie .legal{grid-column:1/-1;border-top:1px solid var(--linea);padding-top:var(--s3);color:var(--ciruela-suave)}
+@media (max-width:700px){footer.pie .contenedor{grid-template-columns:1fr 1fr}footer.pie .marca-pie{grid-column:1/-1}}
+
+
+/* Imágenes reales */
+.tarjeta .imagen img,.principal-img img,.linea .mini img,.lienzo img,.vista-img img,.lista-admin .mini img{display:block;width:100%;height:100%;object-fit:cover}
+.sin-imagen{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--lila);color:var(--ciruela)}
+.oculto{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.filtro{text-decoration:none}
+.filtro[aria-current="page"]{background:var(--ciruela);color:var(--crema);border-color:var(--ciruela)}
+.descripcion{white-space:pre-line}
+.boton.chico{padding:8px 16px;font-size:11px;letter-spacing:.2em}
+/* Aviso para la dueña */
+.nota-dueno{margin-top:var(--s4);background:var(--rosa-palido);border-radius:var(--r-md);padding:var(--s3) var(--s4);display:flex;gap:var(--s3);align-items:center;justify-content:space-between;flex-wrap:wrap}
+.nota-dueno strong{font-weight:500}
+/* Gestionar */
+.admin{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s4);align-items:start}
+.columna-admin{display:flex;flex-direction:column;gap:var(--s4);min-width:0}
+.panel{background:var(--crema-elevada);border:1px solid var(--linea);border-radius:var(--r-md);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3);min-width:0}
+.subir{display:grid;grid-template-columns:120px 1fr;gap:var(--s3);align-items:center}
+.vista-img{width:120px;aspect-ratio:4/5;border-radius:10px;overflow:hidden;border:1px solid var(--linea)}
+.precios-admin{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.precios-admin.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.precios-admin legend{font-size:14px;font-weight:400;margin-bottom:6px}
+.con-euro{display:flex;align-items:center;gap:6px}
+.con-euro .campo{flex:1 1 auto;min-width:0;width:100%}
+select.campo{appearance:auto}
+.lista-admin{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.lista-admin li{display:grid;grid-template-columns:52px 1fr auto;gap:var(--s3);align-items:center;padding-block:10px;border-bottom:1px solid var(--linea)}
+.lista-admin .mini{width:52px;aspect-ratio:4/5;border-radius:8px;overflow:hidden;display:block}
+.borrar{border-top:1px solid var(--linea);padding-top:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
+@media (max-width:860px){.admin{grid-template-columns:1fr}}
+@media (max-width:420px){.precios-admin{grid-template-columns:1fr}.subir{grid-template-columns:90px 1fr}.vista-img{width:90px}}
+
+
+/* Pedido */
+.dos-campos{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.tres-campos{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;gap:var(--s3)}
+@media (max-width:600px){.dos-campos,.tres-campos{grid-template-columns:1fr}}
+.mini-lineas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:20px}
+.mini-lineas li{display:flex;justify-content:space-between;gap:var(--s3);font-variant-numeric:tabular-nums}
+.mini-lineas li.total{border-top:1px solid var(--linea);padding-top:8px;font-weight:500;font-size:16px}
+.hecho{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s3)}
+.pasos{margin:0;padding:var(--s4) var(--s4) var(--s4) calc(var(--s4) + 18px);background:var(--turquesa);color:var(--ciruela);border-radius:var(--r-md);display:flex;flex-direction:column;gap:var(--s2)}
+.pasos strong,.hecho strong,.nota strong,.datos-pedido strong{font-weight:500}
+.panel.ancho{grid-column:1/-1}
+.lista-pedidos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.pedido{border-bottom:1px solid var(--linea);padding-block:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
+.cab-pedido{display:flex;justify-content:space-between;gap:var(--s3);align-items:center;flex-wrap:wrap}
+.cab-pedido select.campo{flex:0 0 auto;width:auto;padding:8px 12px;font-size:14px}
+.pedido.estado-pendiente .cab-pedido select{border-color:var(--rosa-texto);color:var(--rosa-texto)}
+.pedido.estado-cancelado{opacity:.6}
+.pedido summary{cursor:pointer;color:var(--rosa-texto)}
+.datos-pedido{margin-top:var(--s2);display:flex;flex-direction:column;gap:4px}
+.datos-pedido ul{margin:4px 0 0;padding-left:18px}
+
+/* Aviso flotante */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ciruela);color:var(--crema);border-radius:var(--r-pill);padding:12px 20px;font-size:14px;font-weight:400;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:20;max-width:calc(100% - 32px);text-align:center}
+.toast.visible{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<div class="aviso-demo" id="aviso-demo" hidden><div class="contenedor"><p>Tienda en preparación: las láminas que ves son de ejemplo.</p></div></div>
+<div class="banda-envio"><span class="etiqueta">Envío gratis a partir de 40 €</span></div>
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="marca" href="#inicio" aria-label="Espacio Androide, inicio">
+      <span class="completo"><img class="logo-claro" src="/assets/logo/espacio-androide-horizontal.svg" alt="Espacio Androide" width="233" height="32"><img class="logo-oscuro" src="/assets/logo/espacio-androide-horizontal-blanco.svg" alt="Espacio Androide" width="233" height="32"></span>
+      <span class="iso"><img class="logo-claro" src="/assets/logo/espacio-androide-isotipo.svg" alt="Espacio Androide" width="40" height="40"><img class="logo-oscuro" src="/assets/logo/espacio-androide-isotipo-blanco.svg" alt="Espacio Androide" width="40" height="40"></span>
+    </a>
+    <button class="boton-menu" id="boton-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="menu etiqueta" id="menu" aria-label="Principal">
+      <a href="#laminas" data-ruta="laminas">Láminas</a>
+      <a href="#sobre-mi" data-ruta="sobre-mi">Sobre mí</a>
+      <a href="#contacto" data-ruta="contacto">Contacto</a>
+    </nav>
+    <a class="boton-carrito" href="#carrito" aria-label="Carrito">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="contador" id="contador">0</span>
+    </a>
+  </div>
+</header>
+
+<main id="vista" tabindex="-1"></main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="marca-pie">
+      <img class="logo-claro" src="/assets/logo/espacio-androide-apilada.svg" alt="Espacio Androide" width="150" height="72">
+      <img class="logo-oscuro" src="/assets/logo/espacio-androide-apilada-blanco.svg" alt="Espacio Androide" width="150" height="72">
+      <p class="pequeno suave" style="margin-top:16px;max-width:34ch">Todo lo que pasa entre mi iPad y yo, impreso para tu casa.</p>
+    </div>
+    <div>
+      <span class="etiqueta">Tienda</span>
+      <ul class="pequeno">
+        <li><a href="#laminas">Todas las láminas</a></li>
+        <li><a href="#carrito">Carrito</a></li>
+        <li><a href="#contacto">Envíos y preguntas</a></li>
+      </ul>
+    </div>
+    <div>
+      <span class="etiqueta">Sígueme</span>
+      <ul class="pequeno">
+        <li><a href="https://www.instagram.com/espacioandroide/" target="_blank" rel="noopener">Instagram · @espacioandroide</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <p class="legal pequeno">© 2026 Espacio Androide · Ilustración original · Aviso legal y política de privacidad pendientes de redactar</p>
+  </div>
+</footer>
+
+<!-- Formularios para Netlify (no se ven; Netlify los detecta al publicar) -->
+<form name="pedido" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="numero"><input name="total"><input name="nombre"><input name="email"><input name="telefono"><input name="direccion"><input name="cp"><input name="ciudad"><input name="provincia"><textarea name="notas"></textarea><textarea name="detalle"></textarea><input name="ejemplo"></form>
+<form name="contacto" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="nombre"><input name="email"><textarea name="mensaje"></textarea></form>
+<form name="boletin" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="email"></form>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+// ---------- Datos de EJEMPLO (sustituir por las láminas reales) ----------
+var EJEMPLOS=[
+ {id:"planeta-dormido",nombre:"Planeta dormido",col:"Órbita",sello:"Novedad",fondo:"#DDD3F2",planeta:"#E9E2F7",anillo:"#A3E1DB",manchas:"#FFEFA0",desc:"Un planeta que se ha quedado dormido entre dos lunas. Para la pared del cuarto, donde todo se calma.",semilla:1},
+ {id:"luna-de-algodon",nombre:"Luna de algodón",col:"Lunas",fondo:"#F6E6EF",planeta:"#AAB6F6",anillo:null,manchas:"#FFFFFF",desc:"Una luna creciente blandita, de las que dan ganas de abrazar. Pequeña y tranquila.",semilla:2,luna:true},
+ {id:"anillo-turquesa",nombre:"Anillo turquesa",col:"Órbita",fondo:"#A3E1DB",planeta:"#F6C59C",anillo:"#FBF5EF",manchas:"#EE65A6",desc:"El planeta con el anillo más brillante del vecindario. Mi versión del logo de siempre.",semilla:3},
+ {id:"constelacion-rosa",nombre:"Constelación rosa",col:"Lunas",sello:"Novedad",fondo:"#3E2D63",planeta:"#EE65A6",anillo:"#DDD3F2",manchas:"#FFEFA0",desc:"Una noche ciruela con estrellas rosas unidas a mano. Queda preciosa sobre una pared clara.",semilla:4,noche:true},
+ {id:"melocoton-orbital",nombre:"Melocotón orbital",col:"Órbita",fondo:"#FBF5EF",planeta:"#F6C59C",anillo:"#9B7BD4",manchas:"#FFEFA0",desc:"Un planeta color melocotón con su órbita lila. Cálido, para cocinas y recibidores.",semilla:5},
+ {id:"cuarto-creciente",nombre:"Cuarto creciente",col:"Lunas",fondo:"#FFEFA0",planeta:"#DDD3F2",anillo:null,manchas:"#FFFFFF",desc:"La luna en su fase favorita, sobre un amarillo suave de tarde de verano.",semilla:6,luna:true},
+ {id:"vecinos-del-espacio",nombre:"Vecinos del espacio",col:"Órbita",sello:"Últimas unidades",fondo:"#F6E6EF",planeta:"#9FE3DD",anillo:"#F6C59C",manchas:"#AAB6F6",desc:"Dos planetas que se saludan de lejos. Para regalar a alguien que vive lejos.",semilla:7,doble:true},
+ {id:"lluvia-de-estrellas",nombre:"Lluvia de estrellas",col:"Lunas",fondo:"#DDD3F2",planeta:"#FBF5EF",anillo:null,manchas:"#EE65A6",desc:"Una noche de agosto contada con estrellas de cuatro puntas. Pide un deseo.",semilla:8,lluvia:true}
+];
+
+// ---------- Ilustraciones de muestra (marcadores) ----------
+function rnd(s){var x=Math.sin(s)*10000;return x-Math.floor(x);}
+function estrella(cx,cy,r,color){var p=[];for(var i=0;i<8;i++){var a=Math.PI/4*i-Math.PI/2,rr=i%2?r*.32:r;p.push((cx+Math.cos(a)*rr).toFixed(1)+","+(cy+Math.sin(a)*rr).toFixed(1));}return '<polygon points="'+p.join(" ")+'" fill="'+color+'" stroke="'+(color==="#FBF5EF"?"none":"#3E2D63")+'" stroke-width="2" stroke-linejoin="round"/>';}
+function arte(l,cuadrado){
+  var w=400,h=cuadrado?400:500,cx=w/2,cy=h/2+(cuadrado?0:10),tinta=l.noche?"#FBF5EF":"#3E2D63",s=l.semilla,o=[];
+  o.push('<svg viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de ejemplo: '+l.nombre+'" preserveAspectRatio="xMidYMid slice">');
+  o.push('<rect width="'+w+'" height="'+h+'" fill="'+l.fondo+'"/>');
+  for(var i=0;i<14;i++){var x=rnd(s*31+i)*w,y=rnd(s*17+i*3)*h,r=1.6+rnd(s+i*7)*2.4;o.push(i%3?'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+tinta+'"/>':'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(r+1.5).toFixed(1)+'" fill="none" stroke="'+tinta+'" stroke-width="2"/>');}
+  if(l.lluvia){for(var k=0;k<7;k++){var sx=60+rnd(s*k+2)*280,sy=60+rnd(s*k+9)*(h-120);o.push('<path d="M'+(sx+40)+' '+(sy-28)+' L'+sx+' '+sy+'" stroke="'+tinta+'" stroke-width="2" stroke-linecap="round" opacity=".5"/>');o.push(estrella(sx,sy,10+rnd(k+s)*8,k%2?"#EE65A6":"#FFEFA0"));}}
+  else if(l.luna){var R=96;o.push('<mask id="m'+l.id+(cuadrado?"c":"")+'"><rect width="'+w+'" height="'+h+'" fill="#fff"/><circle cx="'+(cx+48)+'" cy="'+(cy-30)+'" r="'+(R*.86)+'" fill="#000"/></mask>');o.push('<g mask="url(#m'+l.id+(cuadrado?"c":"")+')"><circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="'+l.planeta+'" stroke="'+tinta+'" stroke-width="5"/></g>');o.push('<path d="M'+(cx-60)+' '+(cy+18)+' q10 10 20 0" fill="none" stroke="'+tinta+'" stroke-width="4" stroke-linecap="round"/>');o.push('<circle cx="'+(cx-62)+'" cy="'+(cy+32)+'" r="8" fill="#EE65A6" opacity=".55"/>');o.push(estrella(cx+90,cy+70,18,"#EE65A6"));}
+  else{
+    var ps=l.doble?[[cx-70,cy-50,62],[cx+80,cy+80,46]]:[[cx,cy,92]];
+    ps.forEach(function(p,j){var px=p[0],py=p[1],R=p[2],an=l.anillo,rot=-16,id=l.id+j+(cuadrado?"c":"");
+      if(an){o.push('<clipPath id="t'+id+'"><rect x="-600" y="0" width="1200" height="600" transform="translate('+px+' '+py+') rotate('+rot+')"/></clipPath>');
+        o.push('<ellipse cx="'+px+'" cy="'+py+'" rx="'+(R*1.65)+'" ry="'+(R*.36)+'" transform="rotate('+rot+' '+px+' '+py+')" fill="none" stroke="'+tinta+'" stroke-width="16"/><ellipse cx="'+px+'" cy="'+py+'" rx="'+(R*1.65)+'" ry="'+(R*.36)+'" transform="rotate('+rot+' '+px+' '+py+')" fill="none" stroke="'+an+'" stroke-width="10"/>');}
+      o.push('<circle cx="'+px+'" cy="'+py+'" r="'+R+'" fill="'+l.planeta+'" stroke="'+tinta+'" stroke-width="5"/>');
+      o.push('<circle cx="'+(px-R*.38)+'" cy="'+(py-R*.4)+'" r="'+(R*.26)+'" fill="'+l.manchas+'" stroke="'+tinta+'" stroke-width="3"/>');
+      o.push('<circle cx="'+(px+R*.4)+'" cy="'+(py+R*.3)+'" r="'+(R*.13)+'" fill="'+l.manchas+'" stroke="'+tinta+'" stroke-width="3"/>');
+      o.push('<circle cx="'+(px+R*.25)+'" cy="'+(py-R*.5)+'" r="'+(R*.08)+'" fill="#EE65A6" stroke="'+tinta+'" stroke-width="2.5"/>');
+      if(an){o.push('<g clip-path="url(#t'+id+')"><ellipse cx="'+px+'" cy="'+py+'" rx="'+(R*1.65)+'" ry="'+(R*.36)+'" transform="rotate('+rot+' '+px+' '+py+')" fill="none" stroke="'+tinta+'" stroke-width="16"/><ellipse cx="'+px+'" cy="'+py+'" rx="'+(R*1.65)+'" ry="'+(R*.36)+'" transform="rotate('+rot+' '+px+' '+py+')" fill="none" stroke="'+an+'" stroke-width="10"/></g>');}
+    });
+    o.push('<path d="M'+(cx-120)+' '+(cy-130)+' a26 26 0 1 0 30 30 a20 20 0 1 1 -30 -30z" fill="#AAB6F6" stroke="'+tinta+'" stroke-width="3.5" stroke-linejoin="round"/>');
+    o.push(estrella(cx+120,cy-110,16,"#EE65A6"));
+  }
+  o.push('</svg>');return o.join("");
+}
+
+
+// ---------- Estado ----------
+var TAMANOS=[{id:"A5",medida:"14,8 × 21 cm"},{id:"A4",medida:"21 × 29,7 cm"},{id:"A3",medida:"29,7 × 42 cm"}];
+var PRECIOS_EJEMPLO={A5:12,A4:18,A3:26};
+var AJUSTES={envio:4.5,envioGratis:40,bizumTelefono:"",bizumNombre:""};
+var REALES=[];          // láminas guardadas por Laura (db)
+var LAMINAS=EJEMPLOS;   // lo que se muestra
+var modoEjemplo=true;
+var puedeEditar=false, cargado=false, ultimoPedido=null;
+
+// ---------- Utilidades ----------
+var eur=new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"});
+function f(n){return eur.format(n);}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function slug(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+function buscar(id){for(var i=0;i<LAMINAS.length;i++)if(LAMINAS[i].id===id)return LAMINAS[i];return null;}
+function medida(t){for(var i=0;i<TAMANOS.length;i++)if(TAMANOS[i].id===t)return TAMANOS[i].medida;return "";}
+function precio(l,t){var p=l.precios||PRECIOS_EJEMPLO;var v=p[t];return (typeof v==="number"&&v>0)?v:null;}
+function tamanosDe(l){return TAMANOS.filter(function(t){return precio(l,t.id)!=null;});}
+function desde(l){var ps=tamanosDe(l).map(function(t){return precio(l,t.id);});return ps.length?Math.min.apply(null,ps):null;}
+function colecciones(){var vistas={},out=[];LAMINAS.forEach(function(l){var c=(l.col||"").trim();if(c&&!vistas[slug(c)]){vistas[slug(c)]=1;out.push(c);}});return out;}
+function nombreCol(s){var cs=colecciones();for(var i=0;i<cs.length;i++)if(slug(cs[i])===s)return cs[i];return null;}
+function imagen(l,cuadrado){
+  if(l.imagen&&/^\/img\/[^"'<>\s]+$/.test(l.imagen))return '<img src="'+esc(l.imagen)+'" alt="Lámina «'+esc(l.nombre)+'»" loading="lazy">';
+  if(l.ejemplo!==false&&modoEjemplo)return arte(l,cuadrado);
+  return '<div class="sin-imagen"><span class="pequeno">Sin imagen todavía</span></div>';
+}
+var carrito=[];
+try{carrito=JSON.parse(localStorage.getItem("ea-carrito")||"[]");if(!Array.isArray(carrito))carrito=[];}catch(e){carrito=[];}
+function limpiarCarrito(){carrito=carrito.filter(function(x){var l=x&&buscar(x.id);return l&&precio(l,x.tam)!=null;});}
+function guardar(){try{localStorage.setItem("ea-carrito",JSON.stringify(carrito));}catch(e){}pintarContador();}
+function unidades(){return carrito.reduce(function(a,x){return a+x.cant;},0);}
+function subtotal(){return carrito.reduce(function(a,x){return a+precio(buscar(x.id),x.tam)*x.cant;},0);}
+function pintarContador(){document.getElementById("contador").textContent=unidades();}
+function anadir(id,t,c){var l=carrito.filter(function(x){return x.id===id&&x.tam===t;})[0];if(l)l.cant+=c;else carrito.push({id:id,tam:t,cant:c});guardar();aviso("Añadida al carrito: «"+buscar(id).nombre+"» "+t);}
+var tt;function aviso(t){var el=document.getElementById("toast");el.textContent=t;el.classList.add("visible");clearTimeout(tt);tt=setTimeout(function(){el.classList.remove("visible");},2800);}
+var ico={
+ papel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 13h7M9 17h5"/></svg>',
+ envio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg>',
+ lapiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg>'
+};
+function selloHtml(l){return l.sello?'<span class="sello">'+esc(l.sello)+'</span>':'';}
+function marcaEj(){return modoEjemplo?'<span class="marca-ejemplo">Ejemplo</span>':'';}
+function tarjeta(l){
+  var d=desde(l),ts=tamanosDe(l).map(function(t){return t.id;}).join(" · ");
+  return '<a class="tarjeta" href="#lamina-'+esc(l.id)+'"><div class="imagen">'+imagen(l)+selloHtml(l)+marcaEj()+'</div><div class="info"><h3 class="subtitulo">«'+esc(l.nombre)+'»</h3><p class="pequeno suave">'+(ts||"Agotada")+'</p><p class="precio">'+(d!=null?"Desde "+f(d):"")+'</p></div></a>';
+}
+
+// ---------- Vistas ----------
+var vistas={};
+function avisoDueno(){return "";}
+vistas.inicio=function(){
+  var dest=LAMINAS[0],cs=colecciones();
+  var portadaObra=dest?'<a class="obra" href="#lamina-'+esc(dest.id)+'" aria-label="Ver «'+esc(dest.nombre)+'»"><svg class="orbita" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="49" ry="30" transform="rotate(-16 50 50)" fill="none" stroke="var(--ciruela)" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg><div class="lienzo">'+imagen(dest)+'</div><p class="pie-obra pequeno suave">«'+esc(dest.nombre)+'»'+(modoEjemplo?" · Ejemplo":"")+'</p></a>':'';
+  return avisoDueno()+'<section class="portada"><div class="contenedor"><div class="texto"><span class="etiqueta suave">Ilustración · Láminas</span><h1 class="display">Láminas que vienen del espacio</h1><p class="cuerpo">Planetas, lunas y estrellas dibujados en mi iPad e impresos en papel de algodón para que vivan en tus paredes.</p><div class="acciones"><a class="boton principal" href="#laminas">Ver láminas</a><a class="boton secundario" href="#sobre-mi">Quién dibuja</a></div></div>'+portadaObra+'</div></section>'+
+  '<div class="ventajas"><div class="contenedor"><ul>'+
+   '<li>'+ico.lapiz+'<div><strong>Dibujadas por mí</strong><span class="pequeno">Cada lámina sale de mi iPad, línea a línea.</span></div></li>'+
+   '<li>'+ico.papel+'<div><strong>Papel de algodón 300 g</strong><span class="pequeno">Colores suaves que duran años.</span></div></li>'+
+   '<li>'+ico.envio+'<div><strong>Sale en 48 h</strong><span class="pequeno">Bien protegida, en tubo o sobre rígido.</span></div></li>'+
+  '</ul></div></div>'+
+  (LAMINAS.length?'<section><div class="contenedor"><div class="encabezado-seccion"><div><span class="etiqueta">Recién salidas del iPad</span><h2 class="titulo">Novedades</h2></div><a class="boton secundario" href="#laminas">Ver todas</a></div><div class="cuadricula">'+LAMINAS.slice(0,4).map(tarjeta).join("")+'</div></div></section>':'')+
+  (cs.length>=2?'<section style="padding-top:0"><div class="contenedor"><div class="colecciones">'+cs.slice(0,2).map(function(c,i){var n=LAMINAS.filter(function(l){return slug(l.col)===slug(c);}).length;return '<a class="coleccion '+(i?"turquesa":"lila")+'" href="#coleccion-'+slug(c)+'"><span class="etiqueta">Colección</span><h2 class="titulo">'+esc(c)+'</h2><p>'+n+' '+(n===1?"lámina":"láminas")+'</p><span class="boton secundario">Ver colección</span></a>';}).join("")+'</div></div></section>':'')+
+  '<section style="padding-top:0"><div class="contenedor"><div class="boletin"><div><span class="etiqueta">Cartas desde el espacio</span><h2 class="titulo" style="margin-top:8px">Entérate antes que nadie</h2><p class="suave" style="margin-top:8px">Una carta cuando salga una lámina nueva. Nada más.</p></div><form id="form-boletin" novalidate><label for="email-boletin" class="oculto">Tu email</label><input class="campo" id="email-boletin" type="email" placeholder="tu@email.com" autocomplete="email" required><button class="boton principal" type="submit">Apuntarme</button></form></div></div></section>';
+};
+function catalogo(s){
+  var nom=s?nombreCol(s):null;
+  var lista=nom?LAMINAS.filter(function(l){return slug(l.col)===s;}):LAMINAS;
+  var cs=colecciones();
+  var bt=function(k,t){var on=(k||"")===(nom?s:"");return '<a class="filtro" aria-current="'+(on?"page":"false")+'" href="'+(k?"#coleccion-"+k:"#laminas")+'">'+esc(t)+'</a>';};
+  var vacio=!lista.length?'<div class="vacio"><p class="suave">Todavía no hay láminas aquí. Vuelve pronto.</p></div>':'';
+  return avisoDueno()+'<section><div class="contenedor"><div class="encabezado-seccion"><div><span class="etiqueta">'+lista.length+' '+(lista.length===1?"lámina":"láminas")+'</span><h1 class="titulo">'+(nom?"Colección "+esc(nom):"Todas las láminas")+'</h1></div>'+(cs.length>1?'<div class="filtros">'+bt("","Todas")+cs.map(function(c){return bt(slug(c),c);}).join("")+'</div>':'')+'</div>'+vacio+'<div class="cuadricula">'+lista.map(tarjeta).join("")+'</div></div></section>';
+}
+vistas.laminas=function(){return catalogo(null);};
+function ficha(l){
+  var ts=tamanosDe(l),def=ts.filter(function(t){return t.id==="A4";})[0]||ts[0];
+  var rel=LAMINAS.filter(function(x){return x.col&&slug(x.col)===slug(l.col)&&x.id!==l.id;}).slice(0,4);
+  if(rel.length<2)rel=LAMINAS.filter(function(x){return x.id!==l.id;}).slice(0,4);
+  var compra=ts.length?'<form id="form-compra" data-id="'+esc(l.id)+'"><fieldset class="opciones"><legend class="etiqueta">Tamaño</legend>'+ts.map(function(t){return '<label class="opcion"><input type="radio" name="tam" id="tam-'+t.id+'" value="'+t.id+'"'+(t===def?" checked":"")+'><span><b style="font-weight:500">'+t.id+'</b><small>'+t.medida+'</small><small>'+f(precio(l,t.id))+'</small></span></label>';}).join("")+'</fieldset>'+
+  '<div class="fila-compra" style="margin-top:24px"><div class="cantidad" role="group" aria-label="Cantidad"><button type="button" id="menos" aria-label="Quitar una">−</button><output id="cant">1</output><button type="button" id="mas" aria-label="Añadir una">+</button></div><button class="boton principal" type="submit">Añadir al carrito</button></div></form>':'<p class="nota">Esta lámina está agotada por ahora.</p>';
+  return '<div class="contenedor"><p class="migas pequeno"><a href="#laminas">Láminas</a>'+(l.col?' / <a href="#coleccion-'+slug(l.col)+'">Colección '+esc(l.col)+'</a>':'')+'</p>'+
+  '<div class="ficha"><div class="galeria"><div class="principal-img">'+imagen(l)+selloHtml(l)+marcaEj()+'</div></div>'+
+  '<div class="detalle">'+(l.col?'<span class="etiqueta suave">Colección '+esc(l.col)+'</span>':'')+'<h1>Lámina «'+esc(l.nombre)+'»</h1>'+(def?'<p class="precio" id="precio-ficha" style="font-size:22px">'+f(precio(l,def.id))+'</p>':'')+(l.desc?'<p class="descripcion">'+esc(l.desc)+'</p>':'')+compra+
+  '<ul class="datos pequeno"><li>'+ico.papel+'<span>Impresa en papel de algodón de 300 g, acabado mate. Se envía sin marco.</span></li><li>'+ico.envio+'<span>Tu lámina sale en 48 h, bien protegida. Envío gratis a partir de '+f(AJUSTES.envioGratis)+'.</span></li><li>'+ico.lapiz+'<span>Ilustración original de Espacio Androide. En el dorso, su nombre y mi firma.</span></li></ul>'+
+  (puedeEditar&&!modoEjemplo?'<div><a class="boton secundario" href="#gestionar-'+esc(l.id)+'">Editar esta lámina</a></div>':'')+'</div></div></div>'+
+  (rel.length?'<section style="padding-top:0"><div class="contenedor"><div class="encabezado-seccion"><div><span class="etiqueta">Sigue mirando</span><h2 class="titulo">También te puede gustar</h2></div></div><div class="cuadricula">'+rel.map(tarjeta).join("")+'</div></div></section>':'');
+}
+vistas.carrito=function(){
+  if(!cargado)return '<section><div class="contenedor"><p class="suave">Cargando tu carrito…</p></div></section>';
+  limpiarCarrito();guardar();
+  if(!carrito.length)return '<section><div class="contenedor"><div class="vacio"><span class="etiqueta suave">Carrito</span><h1 class="titulo">Tu carrito está vacío</h1><p class="suave">Todavía no has elegido ninguna lámina.</p><a class="boton principal" href="#laminas">Ver láminas</a></div></div></section>';
+  var st=subtotal(),gr=AJUSTES.envioGratis,env=(gr>0&&st>=gr)?0:AJUSTES.envio,falta=gr>0?Math.max(0,gr-st):0;
+  return '<section><div class="contenedor"><div class="encabezado-seccion"><div><span class="etiqueta">'+unidades()+' '+(unidades()===1?"lámina":"láminas")+'</span><h1 class="titulo">Tu carrito</h1></div><a class="boton secundario" href="#laminas">Seguir comprando</a></div><div class="carrito"><ul class="lineas">'+
+  carrito.map(function(x,i){var l=buscar(x.id),p=precio(l,x.tam);return '<li class="linea"><a class="mini" href="#lamina-'+esc(l.id)+'" aria-label="Ver «'+esc(l.nombre)+'»">'+imagen(l)+'</a><div style="min-width:0"><p class="subtitulo" style="font-size:18px">«'+esc(l.nombre)+'»</p><p class="pequeno suave">'+x.tam+' · '+medida(x.tam)+' · '+f(p)+' la unidad</p><div class="acciones-linea"><div class="cantidad" role="group" aria-label="Cantidad"><button type="button" data-acc="menos" data-i="'+i+'" aria-label="Quitar una">−</button><output>'+x.cant+'</output><button type="button" data-acc="mas" data-i="'+i+'" aria-label="Añadir una">+</button></div><button class="quitar" type="button" data-acc="quitar" data-i="'+i+'">Quitar</button></div></div><p class="precio precio-linea">'+f(p*x.cant)+'</p></li>';}).join("")+
+  '</ul><aside class="resumen" aria-label="Resumen del pedido"><h2 class="subtitulo">Resumen</h2>'+
+  (gr>0?(falta>0?'<div><p class="pequeno">Te faltan '+f(falta)+' para el envío gratis.</p><div class="progreso" style="margin-top:8px"><i style="width:'+Math.min(100,st/gr*100).toFixed(0)+'%"></i></div></div>':'<p class="pequeno">Tu envío es gratis.</p>'):'')+
+  '<dl><dt>Subtotal</dt><dd>'+f(st)+'</dd><dt>Envío (España peninsular)</dt><dd>'+(env?f(env):"Gratis")+'</dd><dt class="total">Total</dt><dd class="total">'+f(st+env)+'</dd></dl>'+
+  '<a class="boton principal" href="#pedido">Hacer pedido</a><p class="pequeno suave">Pagas por Bizum cuando hayas hecho el pedido.</p><p class="pequeno suave">IVA incluido.'+(modoEjemplo?" Precios y envíos de ejemplo.":"")+'</p></aside></div></div></section>';
+};
+vistas["sobre-mi"]=function(){
+  var r={id:"retrato",nombre:"Retrato",fondo:"#F6E6EF",planeta:"#DDD3F2",anillo:"#A3E1DB",manchas:"#FFEFA0",semilla:11};
+  return '<section><div class="contenedor dos-col"><div class="texto"><span class="etiqueta suave">Sobre mí</span><h1 class="display" style="font-size:clamp(34px,5vw,48px)">Hola, soy Laura</h1><p>Dibujo en mi iPad desde hace años, casi siempre de noche y casi siempre cosas que flotan: planetas, lunas, estrellas de cuatro puntas.</p><p>Espacio Androide es el rincón donde esos dibujos dejan la pantalla y se convierten en láminas para tu casa. Más adelante, también en ropa.</p><p>Cada lámina la imprimo en papel de algodón y la preparo yo, con papel de seda y una tarjeta escrita a mano.</p><p class="suave pequeno">Texto de ejemplo: cuéntame tu historia y lo escribimos con tu voz.</p><div><a class="boton principal" href="#laminas">Ver mis láminas</a></div></div><div class="retrato">'+arte(r)+'<span class="marca-ejemplo">Aquí va tu foto</span></div></div></section>';
+};
+vistas.contacto=function(){
+  return '<section><div class="contenedor dos-col" style="align-items:start"><div class="texto"><span class="etiqueta suave">Contacto</span><h1 class="titulo">Escríbeme</h1><p>¿Una duda sobre tu pedido, un encargo o una colaboración? Te contesto en uno o dos días.</p><p class="pequeno suave">También estoy en Instagram como <a href="https://www.instagram.com/espacioandroide/" target="_blank" rel="noopener" style="color:var(--rosa-texto)">@espacioandroide</a>.</p>'+
+  '<div class="faq" style="margin-top:16px"><details><summary>¿Cómo pago?</summary><p>Por Bizum. Haces el pedido en la web, te enseño el importe y el número, y preparo tu lámina en cuanto me llega el pago.</p></details><details><summary>¿Cuánto tarda mi pedido?</summary><p>Tu lámina sale en 48 h laborables. En España peninsular llega en 2 a 4 días.</p></details><details><summary>¿Las láminas llevan marco?</summary><p>No, se envían sin marco, en tubo o sobre rígido. Los tamaños son estándar (A5, A4, A3) para que encuentres marco fácilmente.</p></details><details><summary>¿Puedo devolver una lámina?</summary><p>Sí, tienes 14 días desde que la recibes. Escríbeme y lo vemos.</p></details><details><summary>¿Haces encargos?</summary><p>Sí, de vez en cuando abro huecos para ilustraciones personalizadas. Pregúntame.</p></details></div><p class="pequeno suave">Plazos y condiciones de ejemplo.</p></div>'+
+  '<form class="form-contacto" id="form-contacto" novalidate><label for="c-nombre">Tu nombre<input class="campo" id="c-nombre" autocomplete="name" required></label><label for="c-email">Tu email<input class="campo" id="c-email" type="email" autocomplete="email" required></label><label for="c-mensaje">Mensaje<textarea class="campo" id="c-mensaje" required></textarea></label><div><button class="boton principal" type="submit">Enviar mensaje</button></div><div id="c-ok" class="mensaje-ok pequeno" hidden>Mensaje enviado. Te contesto en uno o dos días.</div></form></div></section>';
+};
+
+// ---------- Pedido + Bizum ----------
+var ESTADOS=[["pendiente","Esperando Bizum"],["pagado","Pagado"],["enviado","Enviado"],["cancelado","Cancelado"]];
+function nombreEstado(e){for(var i=0;i<ESTADOS.length;i++)if(ESTADOS[i][0]===e)return ESTADOS[i][1];return "Esperando Bizum";}
+function totales(){var st=subtotal(),gr=AJUSTES.envioGratis,env=(gr>0&&st>=gr)?0:AJUSTES.envio;return {subtotal:st,envio:env,total:Math.round((st+env)*100)/100};}
+function numeroPedido(){var d=new Date(),p=function(n){return String(n).padStart(2,"0");};var a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r="";for(var i=0;i<4;i++)r+=a[Math.floor(Math.random()*a.length)];return "EA-"+p(d.getFullYear()%100)+p(d.getMonth()+1)+p(d.getDate())+"-"+r;}
+function bizumHtml(total,num){
+  var tel=AJUSTES.bizumTelefono;
+  if(!tel)return '<p>Te escribiré a tu email con los datos para hacer el Bizum de <strong>'+f(total)+'</strong>. Pon como concepto <strong>'+esc(num)+'</strong>.</p>';
+  return '<ol class="pasos"><li>Abre la app de tu banco y entra en <strong>Bizum</strong>.</li><li>Envía <strong>'+f(total)+'</strong> al <strong class="copiable">'+esc(tel)+'</strong>'+(AJUSTES.bizumNombre?' ('+esc(AJUSTES.bizumNombre)+')':'')+' <button type="button" class="quitar" data-copiar="'+esc(tel.replace(/\s/g,""))+'">Copiar número</button></li><li>En el concepto escribe <strong class="copiable">'+esc(num)+'</strong> <button type="button" class="quitar" data-copiar="'+esc(num)+'">Copiar</button></li></ol><p class="pequeno suave">En cuanto me llegue el Bizum te escribo y preparo tu pedido. Si no lo recibo en 48 h, el pedido se anula.</p>';
+}
+vistas.pedido=function(){
+  if(!cargado)return '<section><div class="contenedor"><p class="suave">Cargando…</p></div></section>';
+  limpiarCarrito();
+  if(!carrito.length)return vistas.carrito();
+  var t=totales();
+  return '<section><div class="contenedor"><div class="encabezado-seccion"><div><span class="etiqueta suave">Último paso</span><h1 class="titulo">Tus datos de envío</h1></div><a class="boton secundario" href="#carrito">Volver al carrito</a></div><div class="carrito">'+
+  '<form class="form-contacto" id="form-pedido" novalidate>'+
+   '<div class="dos-campos"><label for="p-nombre">Nombre y apellidos<input class="campo" id="p-nombre" autocomplete="name" required maxlength="80"></label><label for="p-tel">Teléfono<input class="campo" id="p-tel" type="tel" autocomplete="tel" required maxlength="20"></label></div>'+
+   '<label for="p-email">Email<input class="campo" id="p-email" type="email" autocomplete="email" required maxlength="120"></label>'+
+   '<label for="p-dir">Dirección<input class="campo" id="p-dir" autocomplete="street-address" required maxlength="160" placeholder="Calle, número, piso"></label>'+
+   '<div class="tres-campos"><label for="p-cp">Código postal<input class="campo" id="p-cp" autocomplete="postal-code" inputmode="numeric" required maxlength="5" pattern="[0-9]{5}"></label><label for="p-ciudad">Ciudad<input class="campo" id="p-ciudad" autocomplete="address-level2" required maxlength="60"></label><label for="p-prov">Provincia<input class="campo" id="p-prov" autocomplete="address-level1" required maxlength="60"></label></div>'+
+   '<label for="p-notas">Notas (opcional)<textarea class="campo" id="p-notas" maxlength="400" placeholder="¿Es un regalo? ¿Algo que deba saber?"></textarea></label>'+
+   '<div class="nota"><strong>Cómo se paga:</strong> al hacer el pedido te enseño el importe y a quién enviar el Bizum. Preparo tu lámina en cuanto lo reciba.</div>'+
+   '<p class="pequeno" id="p-error" style="color:var(--rosa-texto)" hidden></p>'+
+   '<p class="oculto"><label for="p-bot">No rellenes esto<input id="p-bot" tabindex="-1" autocomplete="off"></label></p><div><button class="boton principal" type="submit" id="p-enviar">Hacer pedido · '+f(t.total)+'</button></div>'+
+  '</form>'+
+  '<aside class="resumen" aria-label="Resumen del pedido"><h2 class="subtitulo">Tu pedido</h2><ul class="mini-lineas">'+carrito.map(function(x){var l=buscar(x.id);return '<li><span>«'+esc(l.nombre)+'» '+x.tam+' × '+x.cant+'</span><span>'+f(precio(l,x.tam)*x.cant)+'</span></li>';}).join("")+'</ul><dl><dt>Subtotal</dt><dd>'+f(t.subtotal)+'</dd><dt>Envío</dt><dd>'+(t.envio?f(t.envio):"Gratis")+'</dd><dt class="total">Total</dt><dd class="total">'+f(t.total)+'</dd></dl><p class="pequeno suave">Pago por Bizum. IVA incluido.</p></aside></div></div></section>';
+};
+vistas["pedido-hecho"]=function(){
+  var p=ultimoPedido;
+  if(!p)return '<section><div class="contenedor"><div class="vacio"><h1 class="titulo">No hay ningún pedido reciente</h1><a class="boton principal" href="#laminas">Ver láminas</a></div></div></section>';
+  return '<section><div class="contenedor"><div class="hecho"><span class="etiqueta suave">Pedido '+esc(p.numero)+'</span><h1 class="titulo">¡Gracias, '+esc(p.cliente.nombre.split(" ")[0])+'!</h1><p>Tu pedido está reservado. Solo falta el pago:</p>'+bizumHtml(p.total,p.numero)+
+  '<p class="pequeno suave">Ya me ha llegado tu pedido. Si tienes cualquier duda, escríbeme.</p>'+
+  '<div class="panel"><h2 class="subtitulo" style="font-size:18px">Resumen</h2><ul class="mini-lineas">'+p.lineas.map(function(x){return '<li><span>«'+esc(x.nombre)+'» '+esc(x.tam)+' × '+x.cant+'</span><span>'+f(x.precio*x.cant)+'</span></li>';}).join("")+'<li><span>Envío</span><span>'+(p.envio?f(p.envio):"Gratis")+'</span></li><li class="total"><span>Total</span><span>'+f(p.total)+'</span></li></ul><p class="pequeno suave">Envío a: '+esc(p.cliente.direccion)+', '+esc(p.cliente.cp)+' '+esc(p.cliente.ciudad)+' ('+esc(p.cliente.provincia)+')</p></div>'+
+  '<div><a class="boton secundario" href="#laminas">Seguir mirando láminas</a></div></div></div></section>';
+};
+function enlazarPedido(){
+  document.querySelectorAll("[data-copiar]").forEach(function(b){b.onclick=function(){var t=b.getAttribute("data-copiar");try{navigator.clipboard.writeText(t).then(function(){aviso("Copiado: "+t);},function(){aviso(t);});}catch(e){aviso(t);}};});
+  var fp=document.getElementById("form-pedido");if(!fp)return;
+  fp.addEventListener("submit",async function(e){e.preventDefault();var er=document.getElementById("p-error");er.hidden=true;
+    if(!fp.checkValidity()){var mal=fp.querySelector(":invalid");er.textContent="Revisa este dato: "+(mal&&mal.closest("label")?mal.closest("label").firstChild.textContent:"el formulario")+".";er.hidden=false;if(mal)mal.focus();return;}
+    var v=function(id){return document.getElementById(id).value.trim();};
+    var t=totales();
+    if(document.getElementById("p-bot").value)return;
+    var pedido={numero:numeroPedido(),fecha:new Date().toISOString(),estado:"pendiente",
+      cliente:{nombre:v("p-nombre"),telefono:v("p-tel"),email:v("p-email"),direccion:v("p-dir"),cp:v("p-cp"),ciudad:v("p-ciudad"),provincia:v("p-prov"),notas:v("p-notas")},
+      lineas:carrito.map(function(x){var l=buscar(x.id);return {id:l.id,nombre:l.nombre,tam:x.tam,cant:x.cant,precio:precio(l,x.tam)};}),
+      subtotal:t.subtotal,envio:t.envio,total:t.total,ejemplo:modoEjemplo};
+    var btn=document.getElementById("p-enviar");btn.disabled=true;btn.textContent="Enviando…";
+    var detalle=pedido.lineas.map(function(x){return "«"+x.nombre+"» "+x.tam+" x "+x.cant+" = "+f(x.precio*x.cant);}).join("\n")+"\nEnvío: "+(pedido.envio?f(pedido.envio):"gratis");
+    try{await enviarForm("pedido",{numero:pedido.numero,total:f(pedido.total),nombre:pedido.cliente.nombre,email:pedido.cliente.email,telefono:pedido.cliente.telefono,direccion:pedido.cliente.direccion,cp:pedido.cliente.cp,ciudad:pedido.cliente.ciudad,provincia:pedido.cliente.provincia,notas:pedido.cliente.notas,detalle:detalle,ejemplo:pedido.ejemplo?"Sí (láminas de ejemplo)":"No"});pedido.guardado=true;}
+    catch(ex){btn.disabled=false;btn.textContent="Hacer pedido · "+f(t.total);er.textContent="No se ha podido enviar el pedido. Revisa tu conexión y vuelve a intentarlo, o escríbeme por Instagram.";er.hidden=false;return;}
+    ultimoPedido=pedido;carrito=[];guardar();location.hash="#pedido-hecho";
+  });
+}
+// ---------- Router ----------
+function ruta(){
+  var h=(location.hash||"#inicio").slice(1),v=document.getElementById("vista"),html,titulo="Tienda Espacio Androide";
+  if(h.indexOf("lamina-")===0){var l=buscar(h.slice(7));html=l?ficha(l):catalogo(null);if(l)titulo="«"+l.nombre+"» · Espacio Androide";}
+  else if(h.indexOf("coleccion-")===0){html=catalogo(h.slice(10));}
+  else{html=(vistas[h]||vistas.inicio)();}
+  document.title=titulo;
+  v.innerHTML=html;
+  var sec=(h.indexOf("lamina")===0||h.indexOf("coleccion")===0)?"laminas":h;
+  document.querySelectorAll("nav.menu a").forEach(function(a){if(a.getAttribute("data-ruta")===sec)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  document.getElementById("menu").classList.remove("abierto");document.getElementById("boton-menu").setAttribute("aria-expanded","false");
+  document.getElementById("aviso-demo").hidden=!modoEjemplo;
+  if(!ruta.mismo)window.scrollTo(0,0);
+  enlazar();enlazarPedido();
+}
+function enlazar(){
+  var fc=document.getElementById("form-compra");
+  if(fc){var c=1,id=fc.getAttribute("data-id"),l=buscar(id),out=document.getElementById("cant"),pr=document.getElementById("precio-ficha");
+    function act(){var t=fc.querySelector("input[name=tam]:checked").value;out.textContent=c;pr.textContent=f(precio(l,t)*c);}
+    document.getElementById("menos").onclick=function(){c=Math.max(1,c-1);act();};
+    document.getElementById("mas").onclick=function(){c=Math.min(20,c+1);act();};
+    fc.addEventListener("change",act);
+    fc.addEventListener("submit",function(e){e.preventDefault();anadir(id,fc.querySelector("input[name=tam]:checked").value,c);});}
+  var lin=document.querySelector(".lineas");
+  if(lin)lin.addEventListener("click",function(e){var b=e.target.closest("button[data-acc]");if(!b)return;var i=+b.getAttribute("data-i"),a=b.getAttribute("data-acc");
+    if(a==="mas")carrito[i].cant=Math.min(20,carrito[i].cant+1);else if(a==="menos"){carrito[i].cant--;if(carrito[i].cant<1)carrito.splice(i,1);}else carrito.splice(i,1);guardar();refrescar();});
+  var fb=document.getElementById("form-boletin");if(fb)fb.addEventListener("submit",function(e){e.preventDefault();var m=document.getElementById("email-boletin");if(!m.value||!m.checkValidity()){aviso("Escribe un email válido, por ejemplo tu@email.com");return;}enviarForm("boletin",{email:m.value}).then(function(){m.value="";aviso("¡Apuntada! Te escribiré cuando haya láminas nuevas.");},function(){aviso("No se ha podido apuntar. Inténtalo de nuevo.");});});
+  var fct=document.getElementById("form-contacto");if(fct)fct.addEventListener("submit",function(e){e.preventDefault();if(!fct.checkValidity()){aviso("Rellena tu nombre, un email válido y el mensaje");return;}var bo=fct.querySelector("button[type=submit]");bo.disabled=true;enviarForm("contacto",{nombre:document.getElementById("c-nombre").value,email:document.getElementById("c-email").value,mensaje:document.getElementById("c-mensaje").value}).then(function(){fct.reset();document.getElementById("c-ok").hidden=false;bo.disabled=false;},function(){bo.disabled=false;aviso("No se ha podido enviar. Inténtalo de nuevo o escríbeme por Instagram.");});});
+}
+function refrescar(){ruta.mismo=true;ruta();ruta.mismo=false;}
+function aplicar(){
+  modoEjemplo=REALES.length===0&&AJUSTES.mostrarEjemplos!==false;
+  LAMINAS=modoEjemplo?EJEMPLOS:REALES;
+  pintarContador();
+}
+document.getElementById("boton-menu").addEventListener("click",function(){var m=document.getElementById("menu"),ab=m.classList.toggle("abierto");this.setAttribute("aria-expanded",ab);});
+window.addEventListener("hashchange",function(){ruta();});
+aplicar();ruta();
+
+
+// ---------- Envío de formularios (Netlify Forms) ----------
+function enviarForm(nombre,datos){
+  var cuerpo=new URLSearchParams();cuerpo.append("form-name",nombre);
+  Object.keys(datos).forEach(function(k){cuerpo.append(k,datos[k]==null?"":String(datos[k]));});
+  return fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:cuerpo.toString()}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);});
+}
+// ---------- Carga de láminas y ajustes (los edita Laura desde /admin) ----------
+function n2(v){var n=typeof v==="number"?v:Number(String(v==null?"":v).replace(",","."));return isFinite(n)&&n>0?n:null;}
+Promise.all([
+  fetch("/content/laminas.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+  fetch("/content/ajustes.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})
+]).then(function(res){
+  var lj=res[0]||{},aj=res[1]||{};
+  AJUSTES={envio:n2(aj.envio)||0,envioGratis:n2(aj.envio_gratis)||0,bizumTelefono:String(aj.bizum_telefono||""),bizumNombre:String(aj.bizum_nombre||""),mostrarEjemplos:aj.mostrar_ejemplos!==false};
+  var usados={};
+  REALES=(Array.isArray(lj.laminas)?lj.laminas:[]).filter(function(x){return x&&x.nombre&&x.visible!==false;}).map(function(x){
+    var id=slug(x.nombre)||"lamina";while(usados[id])id+="-2";usados[id]=1;
+    var p={};if(n2(x.precio_a5))p.A5=n2(x.precio_a5);if(n2(x.precio_a4))p.A4=n2(x.precio_a4);if(n2(x.precio_a3))p.A3=n2(x.precio_a3);
+    return {id:id,nombre:String(x.nombre),col:String(x.coleccion||""),desc:String(x.descripcion||""),precios:p,sello:String(x.sello||""),imagen:String(x.imagen||""),ejemplo:false};
+  });
+  cargado=true;aplicar();refrescar();
+  var bg=document.querySelector(".banda-envio .etiqueta");if(bg){if(AJUSTES.envioGratis>0)bg.textContent="Envío gratis a partir de "+f(AJUSTES.envioGratis);else bg.parentNode.hidden=true;}
+});
+})();
+</script>
+
+</body>
+</html>

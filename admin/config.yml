@@ -1,0 +1,50 @@
+# Panel para gestionar la tienda (Decap CMS). Se entra en /admin con la cuenta de GitHub.
+backend:
+  name: github
+  repo: lgarciabotello/espacio-androide-web
+  branch: main
+  commit_messages:
+    update: "Actualizar {{slug}} desde el panel"
+
+locale: es
+site_url: /
+media_folder: img/laminas
+public_folder: /img/laminas
+
+collections:
+  - name: tienda
+    label: Tienda
+    editor:
+      preview: false
+    files:
+      - name: laminas
+        label: Mis láminas
+        file: content/laminas.json
+        format: json
+        fields:
+          - label: Láminas
+            name: laminas
+            widget: list
+            label_singular: lámina
+            summary: "{{fields.nombre}}"
+            add_to_top: true
+            fields:
+              - { label: "Nombre (sin comillas)", name: nombre, widget: string }
+              - { label: "Imagen (vertical 4:5, JPG o PNG)", name: imagen, widget: image, required: false, choose_url: false }
+              - { label: "Colección", name: coleccion, widget: string, required: false, hint: "Por ejemplo Órbita. Las láminas con la misma colección se agrupan solas." }
+              - { label: "Descripción", name: descripcion, widget: text, required: false }
+              - { label: "Precio A5 (€)", name: precio_a5, widget: number, value_type: float, min: 0, step: 0.5, required: false, hint: "Déjalo vacío si no vendes este tamaño." }
+              - { label: "Precio A4 (€)", name: precio_a4, widget: number, value_type: float, min: 0, step: 0.5, required: false }
+              - { label: "Precio A3 (€)", name: precio_a3, widget: number, value_type: float, min: 0, step: 0.5, required: false }
+              - { label: "Sello", name: sello, widget: select, required: false, options: ["Novedad", "Últimas unidades", "Edición limitada"] }
+              - { label: "Visible en la tienda", name: visible, widget: boolean, default: true }
+      - name: ajustes
+        label: Envíos y Bizum
+        file: content/ajustes.json
+        format: json
+        fields:
+          - { label: "Coste de envío (€)", name: envio, widget: number, value_type: float, min: 0, step: 0.5 }
+          - { label: "Envío gratis a partir de (€)", name: envio_gratis, widget: number, value_type: float, min: 0, step: 1, required: false, hint: "0 o vacío: nunca gratis." }
+          - { label: "Móvil para el Bizum", name: bizum_telefono, widget: string, required: false, hint: "Se enseña a quien hace un pedido." }
+          - { label: "Nombre que verán en el Bizum", name: bizum_nombre, widget: string, required: false }
+          - { label: "Enseñar láminas de ejemplo mientras no haya ninguna tuya", name: mostrar_ejemplos, widget: boolean, default: true }
