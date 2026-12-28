@@ -179,7 +179,12 @@ textarea.campo{min-height:140px;resize:vertical;width:100%}
 .ficha .principal-img svg{width:100%;height:100%;display:block}
 .miniaturas{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
 .miniatura{position:relative;aspect-ratio:1/1;border-radius:var(--r-md);overflow:hidden;background:var(--crema-elevada);border:1px solid var(--linea);display:flex;align-items:center;justify-content:center;color:var(--ciruela-suave)}
-.miniatura svg{width:100%;height:100%;display:block}
+.miniatura svg,.miniatura img{width:100%;height:100%;display:block;object-fit:cover}
+button.miniatura{padding:0;cursor:pointer;font:inherit}
+.miniatura[aria-current]{border:2px solid var(--rosa-texto,#EE65A6)}
+.miniaturas{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
+.flecha-foto{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(251,245,239,.85);color:#3E2D63;font-size:26px;line-height:1;cursor:pointer;z-index:2}
+.flecha-foto.ant{left:10px}.flecha-foto.sig{right:10px}
 .ficha .detalle{display:flex;flex-direction:column;gap:var(--s4);min-width:0}
 .ficha .detalle h1{font-size:clamp(28px,3.4vw,36px);line-height:1.2;font-weight:400}
 .opciones{display:flex;gap:var(--s2);flex-wrap:wrap;border:0;padding:0;margin:0}
@@ -498,6 +503,7 @@ vistas.colecciones=function(){
   return '<section><div class="contenedor"><div class="encabezado-seccion"><div><span class="etiqueta">'+items.length+' '+(items.length===1?"colección":"colecciones")+'</span><h1 class="titulo">Colecciones</h1></div><a class="boton secundario" href="#laminas">Verlo todo</a></div>'+(items.length?'<div class="cuadricula colecciones-lista">'+items.map(tarj).join("")+'</div>':'<div class="vacio"><p class="suave">Todavía no hay nada aquí. Vuelve pronto.</p></div>')+'</div></section>';
 };
 vistas.laminas=function(){return catalogo(null);};
+function fotosDe(l){var v=/^\/img\/[^"'<>\s]+$/;return [l.imagen].concat(l.fotos||[]).filter(function(u,i,a){return u&&v.test(u)&&a.indexOf(u)===i;});}
 function ficha(l){
   var ts=tamanosDe(l),def=ts.filter(function(t){return t.id==="A4";})[0]||ts[0],lam=esLamina(l);
   var rel=LAMINAS.filter(function(x){return x.col&&slug(x.col)===slug(l.col)&&x.id!==l.id;}).slice(0,4);
@@ -505,7 +511,8 @@ function ficha(l){
   var compra=ts.length?'<form id="form-compra" data-id="'+esc(l.id)+'"><fieldset class="opciones"><legend class="etiqueta">'+etiquetaOpcion(l)+'</legend>'+ts.map(function(t,i){return '<label class="opcion"><input type="radio" name="tam" id="tam-'+i+'" value="'+esc(t.id)+'"'+(t===def?" checked":"")+'><span><b style="font-weight:500">'+esc(t.id)+'</b>'+(t.detalle?'<small>'+esc(t.detalle)+'</small>':'')+'<small>'+f(t.precio)+'</small></span></label>';}).join("")+'</fieldset>'+
   '<div class="fila-compra" style="margin-top:24px"><div class="cantidad" role="group" aria-label="Cantidad"><button type="button" id="menos" aria-label="Quitar una">−</button><output id="cant">1</output><button type="button" id="mas" aria-label="Añadir una">+</button></div><button class="boton principal" type="submit">Añadir al carrito</button></div></form>':'<p class="nota">Agotado por ahora.</p>';
   return '<div class="contenedor"><p class="migas pequeno"><a href="#colecciones">Colecciones</a> / '+(l.col?'<a href="#coleccion-'+slug(l.col)+'">'+esc(l.col)+'</a>':'<a href="#coleccion-otras">Otras creaciones</a>')+'</p>'+
-  '<div class="ficha"><div class="galeria"><div class="principal-img">'+imagen(l)+selloHtml(l)+marcaEj()+'</div></div>'+
+  '<div class="ficha"><div class="galeria"><div class="principal-img" id="foto-grande">'+imagen(l)+selloHtml(l)+marcaEj()+(fotosDe(l).length>1?'<button type="button" class="flecha-foto ant" data-paso="-1" aria-label="Foto anterior">‹</button><button type="button" class="flecha-foto sig" data-paso="1" aria-label="Foto siguiente">›</button>':'')+'</div>'+
+  (fotosDe(l).length>1?'<div class="miniaturas" role="group" aria-label="Fotos">'+fotosDe(l).map(function(u,i){return '<button type="button" class="miniatura" data-i="'+i+'" aria-label="Ver foto '+(i+1)+'"'+(i===0?' aria-current="true"':'')+'><img src="'+esc(u)+'" alt="" loading="lazy"></button>';}).join("")+'</div>':'')+'</div>'+
   '<div class="detalle"><span class="etiqueta suave">'+esc(tipoDe(l))+(l.col?' · Colección '+esc(l.col):'')+'</span><h1>«'+esc(l.nombre)+'»</h1>'+(def?'<p class="precio" id="precio-ficha" style="font-size:22px">'+f(precio(l,def.id))+'</p>':'')+(l.desc?'<p class="descripcion">'+esc(l.desc)+'</p>':'')+compra+
   '<ul class="datos pequeno">'+(lam?'<li>'+ico.papel+'<span>Impresa en papel de calidad. Se envía sin marco.</span></li>':'')+'<li>'+ico.envio+'<span>Te lo envío bien protegido.'+(AJUSTES.envioGratis>0?' Envío gratis a partir de '+f(AJUSTES.envioGratis)+'.':'')+'</span></li><li>'+ico.lapiz+'<span>Diseño original de Espacio Androide.</span></li></ul>'+
   (puedeEditar&&!modoEjemplo?'<div><a class="boton secundario" href="#gestionar-'+esc(l.id)+'">Editar esta lámina</a></div>':'')+'</div></div></div>'+
@@ -621,8 +628,17 @@ function ruta(){
   if(!ruta.mismo)window.scrollTo(0,0);
   enlazar();enlazarPedido();enlazarCarrusel();
 }
+function enlazarFotos(l){
+  var g=document.getElementById("foto-grande"),fs=fotosDe(l);if(!g||fs.length<2)return;
+  var img=g.querySelector("img"),mins=[].slice.call(document.querySelectorAll(".miniatura")),n=0,x0=null;
+  function ver(i){n=(i+fs.length)%fs.length;img.src=fs[n];mins.forEach(function(m,j){if(j===n)m.setAttribute("aria-current","true");else m.removeAttribute("aria-current");});}
+  mins.forEach(function(m){m.onclick=function(){ver(+m.getAttribute("data-i"));};});
+  [].forEach.call(g.querySelectorAll(".flecha-foto"),function(b){b.onclick=function(){ver(n+ +b.getAttribute("data-paso"));};});
+  g.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;},{passive:true});
+  g.addEventListener("touchend",function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)ver(n+(d<0?1:-1));});
+}
 function enlazar(){
-  var fc=document.getElementById("form-compra");
+  var fc=document.getElementById("form-compra");if(fc)enlazarFotos(buscar(fc.getAttribute("data-id")));
   if(fc){var c=1,id=fc.getAttribute("data-id"),l=buscar(id),out=document.getElementById("cant"),pr=document.getElementById("precio-ficha");
     function act(){var t=fc.querySelector("input[name=tam]:checked").value;out.textContent=c;pr.textContent=f(precio(l,t)*c);}
     document.getElementById("menos").onclick=function(){c=Math.max(1,c-1);act();};
@@ -669,7 +685,7 @@ Promise.all([
     var ops=[],vistos={};
     (Array.isArray(x.variantes)?x.variantes:[]).forEach(function(v){var nm=String(v&&v.nombre||"").trim();if(!nm||vistos[nm])return;vistos[nm]=1;ops.push({id:nm,detalle:String(v.detalle||""),precio:n2(v.precio)});});
     if(!ops.length)ops=TAMANOS.map(function(t){return {id:t.id,detalle:t.medida,precio:n2(x["precio_"+t.id.toLowerCase()])};});
-    return {id:id,nombre:String(x.nombre),tipo:String(x.tipo||"Lámina"),col:String(x.coleccion||""),desc:String(x.descripcion||""),opciones:ops,sello:String(x.sello||""),imagen:String(x.imagen||""),ejemplo:false};
+    return {id:id,nombre:String(x.nombre),tipo:String(x.tipo||"Lámina"),col:String(x.coleccion||""),desc:String(x.descripcion||""),opciones:ops,sello:String(x.sello||""),imagen:String(x.imagen||""),fotos:(Array.isArray(x.fotos)?x.fotos:[]).map(function(u){return String(u&&typeof u==="object"?u.foto||"":u||"");}).filter(function(u){return /^\/img\/[^"'<>\s]+$/.test(u);}),ejemplo:false};
   });
   cargado=true;aplicar();refrescar();
   var bg=document.querySelector(".banda-envio .etiqueta");if(bg){if(AJUSTES.envioGratis>0)bg.textContent="Envío gratis a partir de "+f(AJUSTES.envioGratis);else bg.parentNode.hidden=true;}
