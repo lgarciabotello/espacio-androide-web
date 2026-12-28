@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Espacio Androide · Láminas ilustradas</title>
-<meta name="description" content="Láminas de planetas, lunas y estrellas dibujadas en iPad por Espacio Androide. Impresas en papel de algodón y enviadas en 48 h.">
+<title>Espacio Androide · Creaciones ilustradas</title>
+<meta name="description" content="Láminas e ilustraciones que imagino y dibujo en mi iPad. Espacio Androide.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon-180.png">
-<meta property="og:title" content="Espacio Androide · Láminas ilustradas">
-<meta property="og:description" content="Láminas que vienen del espacio, dibujadas en iPad.">
+<meta property="og:title" content="Espacio Androide · Creaciones ilustradas">
+<meta property="og:description" content="Creaciones que vienen de mi espacio.">
 <meta property="og:image" content="/assets/logo/favicon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap">
@@ -113,8 +113,16 @@ section{padding-block:var(--s6)}
 .portada .texto p.cuerpo{max-width:46ch;color:var(--ciruela-suave)}
 .portada .acciones{display:flex;gap:var(--s3);flex-wrap:wrap}
 .portada .obra{position:relative;text-decoration:none;color:inherit;max-width:460px;justify-self:center;width:100%}
-.portada .obra .lienzo{border-radius:var(--r-md);overflow:hidden;aspect-ratio:4/5;max-width:100%}
-.portada .obra svg.orbita{position:absolute;inset:-8% -12%;width:124%;height:116%;pointer-events:none;overflow:visible}
+.portada .obra .lienzo{position:relative;z-index:1;border-radius:var(--r-md);overflow:hidden;aspect-ratio:4/5;max-width:100%;background:var(--crema-elevada)}
+.portada .obra svg.orbita{position:absolute;z-index:0;inset:-8% -12%;width:124%;height:116%;pointer-events:none;overflow:visible}
+.portada .diapo{position:absolute;inset:0;display:block;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
+.portada .diapo.activa{opacity:1;visibility:visible;transition:opacity .9s ease}
+.portada .diapo svg{display:block;width:100%;height:100%}
+.portada .pie-obra{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px}
+.puntos{display:flex;gap:6px;justify-content:center}
+.punto{width:24px;height:24px;border:0;padding:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.punto::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--linea);transition:background .2s}
+.punto[aria-current="true"]::before{background:var(--ciruela)}
 .portada .pie-obra{margin-top:var(--s3);text-align:center}
 @media (max-width:820px){.portada .contenedor{grid-template-columns:1fr}.portada .obra{max-width:340px}}
 
@@ -298,7 +306,7 @@ select.campo{appearance:auto}
 <body>
 
 
-<div class="aviso-demo" id="aviso-demo" hidden><div class="contenedor"><p>Tienda en preparación: las láminas que ves son de ejemplo.</p></div></div>
+<div class="aviso-demo" id="aviso-demo" hidden><div class="contenedor"><p>Tienda en preparación: lo que ves son ejemplos.</p></div></div>
 <div class="banda-envio"><span class="etiqueta">Envío gratis a partir de 40 €</span></div>
 <header class="cabecera">
   <div class="contenedor">
@@ -310,7 +318,7 @@ select.campo{appearance:auto}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <nav class="menu etiqueta" id="menu" aria-label="Principal">
-      <a href="#laminas" data-ruta="laminas">Láminas</a>
+      <a href="#colecciones" data-ruta="colecciones">Colecciones</a>
       <a href="#sobre-mi" data-ruta="sobre-mi">Sobre mí</a>
       <a href="#contacto" data-ruta="contacto">Contacto</a>
     </nav>
@@ -328,12 +336,13 @@ select.campo{appearance:auto}
     <div class="marca-pie">
       <img class="logo-claro" src="/assets/logo/espacio-androide-apilada.svg" alt="Espacio Androide" width="150" height="72">
       <img class="logo-oscuro" src="/assets/logo/espacio-androide-apilada-blanco.svg" alt="Espacio Androide" width="150" height="72">
-      <p class="pequeno suave" style="margin-top:16px;max-width:34ch">Todo lo que pasa entre mi iPad y yo, impreso para tu casa.</p>
+      <p class="pequeno suave" style="margin-top:16px;max-width:34ch">Todo lo que pasa entre mi iPad y yo, hecho para tu casa.</p>
     </div>
     <div>
       <span class="etiqueta">Tienda</span>
       <ul class="pequeno">
-        <li><a href="#laminas">Todas las láminas</a></li>
+        <li><a href="#colecciones">Colecciones</a></li>
+        <li><a href="#laminas">Verlo todo</a></li>
         <li><a href="#carrito">Carrito</a></li>
         <li><a href="#contacto">Envíos y preguntas</a></li>
       </ul>
@@ -410,14 +419,21 @@ function f(n){return eur.format(n);}
 function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function slug(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
 function buscar(id){for(var i=0;i<LAMINAS.length;i++)if(LAMINAS[i].id===id)return LAMINAS[i];return null;}
-function medida(t){for(var i=0;i<TAMANOS.length;i++)if(TAMANOS[i].id===t)return TAMANOS[i].medida;return "";}
-function precio(l,t){var p=l.precios||PRECIOS_EJEMPLO;var v=p[t];return (typeof v==="number"&&v>0)?v:null;}
-function tamanosDe(l){return TAMANOS.filter(function(t){return precio(l,t.id)!=null;});}
-function desde(l){var ps=tamanosDe(l).map(function(t){return precio(l,t.id);});return ps.length?Math.min.apply(null,ps):null;}
+function opcionesDe(l){if(Array.isArray(l.opciones))return l.opciones;return TAMANOS.map(function(t){return {id:t.id,detalle:t.medida,precio:(l.precios||PRECIOS_EJEMPLO)[t.id]};});}
+function opcion(l,t){var os=opcionesDe(l);for(var i=0;i<os.length;i++)if(os[i].id===t)return os[i];return null;}
+function medida(l,t){var o=l&&opcion(l,t);return o&&o.detalle?o.detalle:"";}
+function precio(l,t){var o=opcion(l,t);var v=o&&o.precio;return (typeof v==="number"&&v>0)?v:null;}
+function tamanosDe(l){return opcionesDe(l).filter(function(o){return typeof o.precio==="number"&&o.precio>0;});}
+function desde(l){var ps=tamanosDe(l).map(function(t){return t.precio;});return ps.length?Math.min.apply(null,ps):null;}
+function tipoDe(l){return (l.tipo||"Lámina").trim()||"Lámina";}
+function esLamina(l){return slug(tipoDe(l))==="lamina";}
+function etiquetaOpcion(l){var t=slug(tipoDe(l));return t==="lamina"?"Tamaño":(t==="camiseta"||t==="sudadera")?"Talla":"Elige";}
+function tipos(){var v={},out=[];LAMINAS.forEach(function(l){var t=tipoDe(l);if(!v[slug(t)]){v[slug(t)]=1;out.push(t);}});return out;}
+function plural(t){var s=slug(t);if(s==="lamina")return "Láminas";if(/[aeiou]$/.test(s))return t+"s";return t+"es";}
 function colecciones(){var vistas={},out=[];LAMINAS.forEach(function(l){var c=(l.col||"").trim();if(c&&!vistas[slug(c)]){vistas[slug(c)]=1;out.push(c);}});return out;}
 function nombreCol(s){var cs=colecciones();for(var i=0;i<cs.length;i++)if(slug(cs[i])===s)return cs[i];return null;}
 function imagen(l,cuadrado){
-  if(l.imagen&&/^\/img\/[^"'<>\s]+$/.test(l.imagen))return '<img src="'+esc(l.imagen)+'" alt="Lámina «'+esc(l.nombre)+'»" loading="lazy">';
+  if(l.imagen&&/^\/img\/[^"'<>\s]+$/.test(l.imagen))return '<img src="'+esc(l.imagen)+'" alt="'+esc(tipoDe(l))+' «'+esc(l.nombre)+'»" loading="lazy">';
   if(l.ejemplo!==false&&modoEjemplo)return arte(l,cuadrado);
   return '<div class="sin-imagen"><span class="pequeno">Sin imagen todavía</span></div>';
 }
@@ -428,7 +444,7 @@ function guardar(){try{localStorage.setItem("ea-carrito",JSON.stringify(carrito)
 function unidades(){return carrito.reduce(function(a,x){return a+x.cant;},0);}
 function subtotal(){return carrito.reduce(function(a,x){return a+precio(buscar(x.id),x.tam)*x.cant;},0);}
 function pintarContador(){document.getElementById("contador").textContent=unidades();}
-function anadir(id,t,c){var l=carrito.filter(function(x){return x.id===id&&x.tam===t;})[0];if(l)l.cant+=c;else carrito.push({id:id,tam:t,cant:c});guardar();aviso("Añadida al carrito: «"+buscar(id).nombre+"» "+t);}
+function anadir(id,t,c){var l=carrito.filter(function(x){return x.id===id&&x.tam===t;})[0];if(l)l.cant+=c;else carrito.push({id:id,tam:t,cant:c});guardar();aviso("Añadido al carrito: «"+buscar(id).nombre+"» "+t);}
 var tt;function aviso(t){var el=document.getElementById("toast");el.textContent=t;el.classList.add("visible");clearTimeout(tt);tt=setTimeout(function(){el.classList.remove("visible");},2800);}
 var ico={
  papel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 13h7M9 17h5"/></svg>',
@@ -446,47 +462,59 @@ function tarjeta(l){
 var vistas={};
 function avisoDueno(){return "";}
 vistas.inicio=function(){
-  var dest=LAMINAS[0],cs=colecciones();
-  var portadaObra=dest?'<a class="obra" href="#lamina-'+esc(dest.id)+'" aria-label="Ver «'+esc(dest.nombre)+'»"><svg class="orbita" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="49" ry="30" transform="rotate(-16 50 50)" fill="none" stroke="var(--ciruela)" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg><div class="lienzo">'+imagen(dest)+'</div><p class="pie-obra pequeno suave">«'+esc(dest.nombre)+'»'+(modoEjemplo?" · Ejemplo":"")+'</p></a>':'';
-  return avisoDueno()+'<section class="portada"><div class="contenedor"><div class="texto"><span class="etiqueta suave">Ilustración · Láminas</span><h1 class="display">Láminas que vienen del espacio</h1><p class="cuerpo">Planetas, lunas y estrellas dibujados en mi iPad e impresos en papel de algodón para que vivan en tus paredes.</p><div class="acciones"><a class="boton principal" href="#laminas">Ver láminas</a><a class="boton secundario" href="#sobre-mi">Quién dibuja</a></div></div>'+portadaObra+'</div></section>'+
+  var cs=colecciones(),pasan=LAMINAS.filter(function(l){return !l.imagen||/^\/img\//.test(l.imagen);}).slice(0,8);
+  var portadaObra=pasan.length?'<div class="obra" id="carrusel"><svg class="orbita" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="49" ry="30" transform="rotate(-16 50 50)" fill="none" stroke="var(--ciruela)" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg><div class="lienzo">'+pasan.map(function(l,i){return '<a class="diapo'+(i?'':' activa')+'" href="#lamina-'+esc(l.id)+'" aria-label="Ver «'+esc(l.nombre)+'»"'+(i?' tabindex="-1" aria-hidden="true"':'')+' data-nombre="'+esc(l.nombre)+'">'+imagen(l)+'</a>';}).join("")+'</div><div class="pie-obra"><p class="pequeno suave" id="pie-carrusel">«'+esc(pasan[0].nombre)+'»'+(modoEjemplo?" · Ejemplo":"")+'</p>'+(pasan.length>1?'<div class="puntos" role="group" aria-label="Elegir imagen">'+pasan.map(function(l,i){return '<button type="button" class="punto" data-i="'+i+'" aria-label="Ver «'+esc(l.nombre)+'»"'+(i?'':' aria-current="true"')+'></button>';}).join("")+'</div>':'')+'</div></div>':'';
+  return avisoDueno()+'<section class="portada"><div class="contenedor"><div class="texto"><span class="etiqueta suave">Ilustración · Láminas</span><h1 class="display">Creaciones que vienen de mi espacio</h1><p class="cuerpo">Una mente creativa necesita una salida, y esta es la mía. Todo lo que imagino y mi mano consigue dibujar acaba aquí.</p><div class="acciones"><a class="boton principal" href="#colecciones">Ver colecciones</a><a class="boton secundario" href="#sobre-mi">Quién crea</a></div></div>'+portadaObra+'</div></section>'+
   '<div class="ventajas"><div class="contenedor"><ul>'+
-   '<li>'+ico.lapiz+'<div><strong>Dibujadas por mí</strong><span class="pequeno">Cada lámina sale de mi iPad, línea a línea.</span></div></li>'+
-   '<li>'+ico.papel+'<div><strong>Papel de algodón 300 g</strong><span class="pequeno">Colores suaves que duran años.</span></div></li>'+
-   '<li>'+ico.envio+'<div><strong>Sale en 48 h</strong><span class="pequeno">Bien protegida, en tubo o sobre rígido.</span></div></li>'+
+   '<li>'+ico.lapiz+'<div><strong>Dibujado por mí</strong><span class="pequeno">Cada diseño sale de mi iPad, línea a línea.</span></div></li>'+
+   '<li>'+ico.papel+'<div><strong>Hecho con mimo</strong><span class="pequeno">Materiales cuidados y cada pedido preparado a mano.</span></div></li>'+
+   '<li>'+ico.envio+'<div><strong>Bien protegido</strong><span class="pequeno">Te lo envío con cariño y bien embalado.</span></div></li>'+
   '</ul></div></div>'+
-  (LAMINAS.length?'<section><div class="contenedor"><div class="encabezado-seccion"><div><span class="etiqueta">Recién salidas del iPad</span><h2 class="titulo">Novedades</h2></div><a class="boton secundario" href="#laminas">Ver todas</a></div><div class="cuadricula">'+LAMINAS.slice(0,4).map(tarjeta).join("")+'</div></div></section>':'')+
-  (cs.length>=2?'<section style="padding-top:0"><div class="contenedor"><div class="colecciones">'+cs.slice(0,2).map(function(c,i){var n=LAMINAS.filter(function(l){return slug(l.col)===slug(c);}).length;return '<a class="coleccion '+(i?"turquesa":"lila")+'" href="#coleccion-'+slug(c)+'"><span class="etiqueta">Colección</span><h2 class="titulo">'+esc(c)+'</h2><p>'+n+' '+(n===1?"lámina":"láminas")+'</p><span class="boton secundario">Ver colección</span></a>';}).join("")+'</div></div></section>':'')+
-  '<section style="padding-top:0"><div class="contenedor"><div class="boletin"><div><span class="etiqueta">Cartas desde el espacio</span><h2 class="titulo" style="margin-top:8px">Entérate antes que nadie</h2><p class="suave" style="margin-top:8px">Una carta cuando salga una lámina nueva. Nada más.</p></div><form id="form-boletin" novalidate><label for="email-boletin" class="oculto">Tu email</label><input class="campo" id="email-boletin" type="email" placeholder="tu@email.com" autocomplete="email" required><button class="boton principal" type="submit">Apuntarme</button></form></div></div></section>';
+  (LAMINAS.length?'<section><div class="contenedor"><div class="encabezado-seccion"><div><span class="etiqueta">Lo último que he creado</span><h2 class="titulo">Novedades</h2></div><a class="boton secundario" href="#laminas">Verlo todo</a></div><div class="cuadricula">'+LAMINAS.slice(0,4).map(tarjeta).join("")+'</div></div></section>':'')+
+  (cs.length>=2?'<section style="padding-top:0"><div class="contenedor"><div class="colecciones">'+cs.slice(0,2).map(function(c,i){var n=LAMINAS.filter(function(l){return slug(l.col)===slug(c);}).length;return '<a class="coleccion '+(i?"turquesa":"lila")+'" href="#coleccion-'+slug(c)+'"><span class="etiqueta">Colección</span><h2 class="titulo">'+esc(c)+'</h2><p>'+n+' '+(n===1?"diseño":"diseños")+'</p><span class="boton secundario">Ver colección</span></a>';}).join("")+'</div></div></section>':'')+
+  '<section style="padding-top:0"><div class="contenedor"><div class="boletin"><div><span class="etiqueta">Cartas desde el espacio</span><h2 class="titulo" style="margin-top:8px">Entérate antes que nadie</h2><p class="suave" style="margin-top:8px">Una carta cuando haya algo nuevo. Nada más.</p></div><form id="form-boletin" novalidate><label for="email-boletin" class="oculto">Tu email</label><input class="campo" id="email-boletin" type="email" placeholder="tu@email.com" autocomplete="email" required><button class="boton principal" type="submit">Apuntarme</button></form></div></div></section>';
 };
-function catalogo(s){
-  var nom=s?nombreCol(s):null;
-  var lista=nom?LAMINAS.filter(function(l){return slug(l.col)===s;}):LAMINAS;
-  var cs=colecciones();
-  var bt=function(k,t){var on=(k||"")===(nom?s:"");return '<a class="filtro" aria-current="'+(on?"page":"false")+'" href="'+(k?"#coleccion-"+k:"#laminas")+'">'+esc(t)+'</a>';};
-  var vacio=!lista.length?'<div class="vacio"><p class="suave">Todavía no hay láminas aquí. Vuelve pronto.</p></div>':'';
-  return avisoDueno()+'<section><div class="contenedor"><div class="encabezado-seccion"><div><span class="etiqueta">'+lista.length+' '+(lista.length===1?"lámina":"láminas")+'</span><h1 class="titulo">'+(nom?"Colección "+esc(nom):"Todas las láminas")+'</h1></div>'+(cs.length>1?'<div class="filtros">'+bt("","Todas")+cs.map(function(c){return bt(slug(c),c);}).join("")+'</div>':'')+'</div>'+vacio+'<div class="cuadricula">'+lista.map(tarjeta).join("")+'</div></div></section>';
+function catalogo(s,porTipo){
+  var sinCol=!porTipo&&s==="otras"&&!nombreCol("otras");
+  var nom=sinCol?"Otras creaciones":s?(porTipo?(tipos().filter(function(t){return slug(t)===s;})[0]||null):nombreCol(s)):null;
+  var lista=sinCol?LAMINAS.filter(function(l){return !slug(l.col);}):nom?LAMINAS.filter(function(l){return porTipo?slug(tipoDe(l))===s:slug(l.col)===s;}):LAMINAS;
+  var cs=colecciones(),ts=tipos(),actual=nom?(porTipo?"#tipo-":"#coleccion-")+s:"#laminas";
+  var bt=function(href,t){return '<a class="filtro" aria-current="'+(href===actual?"page":"false")+'" href="'+href+'">'+esc(t)+'</a>';};
+  var chips=(ts.length>1?ts.map(function(t){return bt("#tipo-"+slug(t),plural(t));}).join(""):"")+(cs.length>1?cs.map(function(c){return bt("#coleccion-"+slug(c),c);}).join(""):"");
+  var vacio=!lista.length?'<div class="vacio"><p class="suave">Todavía no hay nada aquí. Vuelve pronto.</p></div>':'';
+  var titulo=sinCol?"Otras creaciones":nom?(porTipo?plural(nom):"Colección "+esc(nom)):"Todo lo que he creado";
+  if(sinCol)chips="";
+  return avisoDueno()+'<section><div class="contenedor"><div class="encabezado-seccion"><div><span class="etiqueta">'+lista.length+' '+(lista.length===1?"diseño":"diseños")+'</span><h1 class="titulo">'+titulo+'</h1></div>'+(chips?'<div class="filtros">'+bt("#laminas","Todo")+chips+'</div>':'')+'</div>'+vacio+'<div class="cuadricula">'+lista.map(tarjeta).join("")+'</div></div></section>';
 }
+vistas.colecciones=function(){
+  if(!cargado)return '<section><div class="contenedor"><p class="suave">Cargando…</p></div></section>';
+  var cs=colecciones(),items=cs.map(function(c){var ls=LAMINAS.filter(function(l){return slug(l.col)===slug(c);});return {href:"#coleccion-"+slug(c),nombre:c,ls:ls};});
+  var sueltas=LAMINAS.filter(function(l){return !slug(l.col);});
+  if(sueltas.length)items.push({href:"#coleccion-otras",nombre:cs.length?"Otras creaciones":"Mis creaciones",ls:sueltas});
+  var tarj=function(it){var p=it.ls[0];return '<a class="tarjeta" href="'+it.href+'"><div class="imagen">'+(p?imagen(p):'')+marcaEj()+'</div><div class="info"><h2 class="subtitulo">'+esc(it.nombre)+'</h2><p class="pequeno suave">'+it.ls.length+' '+(it.ls.length===1?"diseño":"diseños")+'</p></div></a>';};
+  return '<section><div class="contenedor"><div class="encabezado-seccion"><div><span class="etiqueta">'+items.length+' '+(items.length===1?"colección":"colecciones")+'</span><h1 class="titulo">Colecciones</h1></div><a class="boton secundario" href="#laminas">Verlo todo</a></div>'+(items.length?'<div class="cuadricula colecciones-lista">'+items.map(tarj).join("")+'</div>':'<div class="vacio"><p class="suave">Todavía no hay nada aquí. Vuelve pronto.</p></div>')+'</div></section>';
+};
 vistas.laminas=function(){return catalogo(null);};
 function ficha(l){
-  var ts=tamanosDe(l),def=ts.filter(function(t){return t.id==="A4";})[0]||ts[0];
+  var ts=tamanosDe(l),def=ts.filter(function(t){return t.id==="A4";})[0]||ts[0],lam=esLamina(l);
   var rel=LAMINAS.filter(function(x){return x.col&&slug(x.col)===slug(l.col)&&x.id!==l.id;}).slice(0,4);
   if(rel.length<2)rel=LAMINAS.filter(function(x){return x.id!==l.id;}).slice(0,4);
-  var compra=ts.length?'<form id="form-compra" data-id="'+esc(l.id)+'"><fieldset class="opciones"><legend class="etiqueta">Tamaño</legend>'+ts.map(function(t){return '<label class="opcion"><input type="radio" name="tam" id="tam-'+t.id+'" value="'+t.id+'"'+(t===def?" checked":"")+'><span><b style="font-weight:500">'+t.id+'</b><small>'+t.medida+'</small><small>'+f(precio(l,t.id))+'</small></span></label>';}).join("")+'</fieldset>'+
-  '<div class="fila-compra" style="margin-top:24px"><div class="cantidad" role="group" aria-label="Cantidad"><button type="button" id="menos" aria-label="Quitar una">−</button><output id="cant">1</output><button type="button" id="mas" aria-label="Añadir una">+</button></div><button class="boton principal" type="submit">Añadir al carrito</button></div></form>':'<p class="nota">Esta lámina está agotada por ahora.</p>';
-  return '<div class="contenedor"><p class="migas pequeno"><a href="#laminas">Láminas</a>'+(l.col?' / <a href="#coleccion-'+slug(l.col)+'">Colección '+esc(l.col)+'</a>':'')+'</p>'+
+  var compra=ts.length?'<form id="form-compra" data-id="'+esc(l.id)+'"><fieldset class="opciones"><legend class="etiqueta">'+etiquetaOpcion(l)+'</legend>'+ts.map(function(t,i){return '<label class="opcion"><input type="radio" name="tam" id="tam-'+i+'" value="'+esc(t.id)+'"'+(t===def?" checked":"")+'><span><b style="font-weight:500">'+esc(t.id)+'</b>'+(t.detalle?'<small>'+esc(t.detalle)+'</small>':'')+'<small>'+f(t.precio)+'</small></span></label>';}).join("")+'</fieldset>'+
+  '<div class="fila-compra" style="margin-top:24px"><div class="cantidad" role="group" aria-label="Cantidad"><button type="button" id="menos" aria-label="Quitar una">−</button><output id="cant">1</output><button type="button" id="mas" aria-label="Añadir una">+</button></div><button class="boton principal" type="submit">Añadir al carrito</button></div></form>':'<p class="nota">Agotado por ahora.</p>';
+  return '<div class="contenedor"><p class="migas pequeno"><a href="#colecciones">Colecciones</a> / '+(l.col?'<a href="#coleccion-'+slug(l.col)+'">'+esc(l.col)+'</a>':'<a href="#coleccion-otras">Otras creaciones</a>')+'</p>'+
   '<div class="ficha"><div class="galeria"><div class="principal-img">'+imagen(l)+selloHtml(l)+marcaEj()+'</div></div>'+
-  '<div class="detalle">'+(l.col?'<span class="etiqueta suave">Colección '+esc(l.col)+'</span>':'')+'<h1>Lámina «'+esc(l.nombre)+'»</h1>'+(def?'<p class="precio" id="precio-ficha" style="font-size:22px">'+f(precio(l,def.id))+'</p>':'')+(l.desc?'<p class="descripcion">'+esc(l.desc)+'</p>':'')+compra+
-  '<ul class="datos pequeno"><li>'+ico.papel+'<span>Impresa en papel de algodón de 300 g, acabado mate. Se envía sin marco.</span></li><li>'+ico.envio+'<span>Tu lámina sale en 48 h, bien protegida. Envío gratis a partir de '+f(AJUSTES.envioGratis)+'.</span></li><li>'+ico.lapiz+'<span>Ilustración original de Espacio Androide. En el dorso, su nombre y mi firma.</span></li></ul>'+
+  '<div class="detalle"><span class="etiqueta suave">'+esc(tipoDe(l))+(l.col?' · Colección '+esc(l.col):'')+'</span><h1>«'+esc(l.nombre)+'»</h1>'+(def?'<p class="precio" id="precio-ficha" style="font-size:22px">'+f(precio(l,def.id))+'</p>':'')+(l.desc?'<p class="descripcion">'+esc(l.desc)+'</p>':'')+compra+
+  '<ul class="datos pequeno">'+(lam?'<li>'+ico.papel+'<span>Impresa en papel de calidad. Se envía sin marco.</span></li>':'')+'<li>'+ico.envio+'<span>Te lo envío bien protegido.'+(AJUSTES.envioGratis>0?' Envío gratis a partir de '+f(AJUSTES.envioGratis)+'.':'')+'</span></li><li>'+ico.lapiz+'<span>Diseño original de Espacio Androide.</span></li></ul>'+
   (puedeEditar&&!modoEjemplo?'<div><a class="boton secundario" href="#gestionar-'+esc(l.id)+'">Editar esta lámina</a></div>':'')+'</div></div></div>'+
   (rel.length?'<section style="padding-top:0"><div class="contenedor"><div class="encabezado-seccion"><div><span class="etiqueta">Sigue mirando</span><h2 class="titulo">También te puede gustar</h2></div></div><div class="cuadricula">'+rel.map(tarjeta).join("")+'</div></div></section>':'');
 }
 vistas.carrito=function(){
   if(!cargado)return '<section><div class="contenedor"><p class="suave">Cargando tu carrito…</p></div></section>';
   limpiarCarrito();guardar();
-  if(!carrito.length)return '<section><div class="contenedor"><div class="vacio"><span class="etiqueta suave">Carrito</span><h1 class="titulo">Tu carrito está vacío</h1><p class="suave">Todavía no has elegido ninguna lámina.</p><a class="boton principal" href="#laminas">Ver láminas</a></div></div></section>';
+  if(!carrito.length)return '<section><div class="contenedor"><div class="vacio"><span class="etiqueta suave">Carrito</span><h1 class="titulo">Tu carrito está vacío</h1><p class="suave">Todavía no has elegido nada.</p><a class="boton principal" href="#laminas">Ver la tienda</a></div></div></section>';
   var st=subtotal(),gr=AJUSTES.envioGratis,env=(gr>0&&st>=gr)?0:AJUSTES.envio,falta=gr>0?Math.max(0,gr-st):0;
-  return '<section><div class="contenedor"><div class="encabezado-seccion"><div><span class="etiqueta">'+unidades()+' '+(unidades()===1?"lámina":"láminas")+'</span><h1 class="titulo">Tu carrito</h1></div><a class="boton secundario" href="#laminas">Seguir comprando</a></div><div class="carrito"><ul class="lineas">'+
-  carrito.map(function(x,i){var l=buscar(x.id),p=precio(l,x.tam);return '<li class="linea"><a class="mini" href="#lamina-'+esc(l.id)+'" aria-label="Ver «'+esc(l.nombre)+'»">'+imagen(l)+'</a><div style="min-width:0"><p class="subtitulo" style="font-size:18px">«'+esc(l.nombre)+'»</p><p class="pequeno suave">'+x.tam+' · '+medida(x.tam)+' · '+f(p)+' la unidad</p><div class="acciones-linea"><div class="cantidad" role="group" aria-label="Cantidad"><button type="button" data-acc="menos" data-i="'+i+'" aria-label="Quitar una">−</button><output>'+x.cant+'</output><button type="button" data-acc="mas" data-i="'+i+'" aria-label="Añadir una">+</button></div><button class="quitar" type="button" data-acc="quitar" data-i="'+i+'">Quitar</button></div></div><p class="precio precio-linea">'+f(p*x.cant)+'</p></li>';}).join("")+
+  return '<section><div class="contenedor"><div class="encabezado-seccion"><div><span class="etiqueta">'+unidades()+' '+(unidades()===1?"artículo":"artículos")+'</span><h1 class="titulo">Tu carrito</h1></div><a class="boton secundario" href="#laminas">Seguir comprando</a></div><div class="carrito"><ul class="lineas">'+
+  carrito.map(function(x,i){var l=buscar(x.id),p=precio(l,x.tam);return '<li class="linea"><a class="mini" href="#lamina-'+esc(l.id)+'" aria-label="Ver «'+esc(l.nombre)+'»">'+imagen(l)+'</a><div style="min-width:0"><p class="subtitulo" style="font-size:18px">«'+esc(l.nombre)+'»</p><p class="pequeno suave">'+esc(x.tam)+(medida(l,x.tam)?' · '+esc(medida(l,x.tam)):'')+' · '+f(p)+' la unidad</p><div class="acciones-linea"><div class="cantidad" role="group" aria-label="Cantidad"><button type="button" data-acc="menos" data-i="'+i+'" aria-label="Quitar una">−</button><output>'+x.cant+'</output><button type="button" data-acc="mas" data-i="'+i+'" aria-label="Añadir una">+</button></div><button class="quitar" type="button" data-acc="quitar" data-i="'+i+'">Quitar</button></div></div><p class="precio precio-linea">'+f(p*x.cant)+'</p></li>';}).join("")+
   '</ul><aside class="resumen" aria-label="Resumen del pedido"><h2 class="subtitulo">Resumen</h2>'+
   (gr>0?(falta>0?'<div><p class="pequeno">Te faltan '+f(falta)+' para el envío gratis.</p><div class="progreso" style="margin-top:8px"><i style="width:'+Math.min(100,st/gr*100).toFixed(0)+'%"></i></div></div>':'<p class="pequeno">Tu envío es gratis.</p>'):'')+
   '<dl><dt>Subtotal</dt><dd>'+f(st)+'</dd><dt>Envío (España peninsular)</dt><dd>'+(env?f(env):"Gratis")+'</dd><dt class="total">Total</dt><dd class="total">'+f(st+env)+'</dd></dl>'+
@@ -494,11 +522,11 @@ vistas.carrito=function(){
 };
 vistas["sobre-mi"]=function(){
   var r={id:"retrato",nombre:"Retrato",fondo:"#F6E6EF",planeta:"#DDD3F2",anillo:"#A3E1DB",manchas:"#FFEFA0",semilla:11};
-  return '<section><div class="contenedor dos-col"><div class="texto"><span class="etiqueta suave">Sobre mí</span><h1 class="display" style="font-size:clamp(34px,5vw,48px)">Hola, soy Laura</h1><p>Dibujo en mi iPad desde hace años, casi siempre de noche y casi siempre cosas que flotan: planetas, lunas, estrellas de cuatro puntas.</p><p>Espacio Androide es el rincón donde esos dibujos dejan la pantalla y se convierten en láminas para tu casa. Más adelante, también en ropa.</p><p>Cada lámina la imprimo en papel de algodón y la preparo yo, con papel de seda y una tarjeta escrita a mano.</p><p class="suave pequeno">Texto de ejemplo: cuéntame tu historia y lo escribimos con tu voz.</p><div><a class="boton principal" href="#laminas">Ver mis láminas</a></div></div><div class="retrato">'+arte(r)+'<span class="marca-ejemplo">Aquí va tu foto</span></div></div></section>';
+  return '<section><div class="contenedor dos-col"><div class="texto"><span class="etiqueta suave">Sobre mí</span><h1 class="display" style="font-size:clamp(34px,5vw,48px)">Hola, soy Laura</h1><p>Dibujo en mi iPad desde hace años, casi siempre de noche: cosas de casa, de Bilbao, de Zaragoza y de todo lo que me rodea.</p><p>Espacio Androide es el rincón donde esos dibujos dejan la pantalla y se convierten en láminas e ilustraciones para tu casa o para regalar.</p><p>Cada pedido lo preparo yo, con cariño y una tarjeta escrita a mano.</p><p class="suave pequeno">Texto de ejemplo: cuéntame tu historia y lo escribimos con tu voz.</p><div><a class="boton principal" href="#laminas">Ver mis creaciones</a></div></div><div class="retrato">'+arte(r)+'<span class="marca-ejemplo">Aquí va tu foto</span></div></div></section>';
 };
 vistas.contacto=function(){
   return '<section><div class="contenedor dos-col" style="align-items:start"><div class="texto"><span class="etiqueta suave">Contacto</span><h1 class="titulo">Escríbeme</h1><p>¿Una duda sobre tu pedido, un encargo o una colaboración? Te contesto en uno o dos días.</p><p class="pequeno suave">También estoy en Instagram como <a href="https://www.instagram.com/espacioandroide/" target="_blank" rel="noopener" style="color:var(--rosa-texto)">@espacioandroide</a>.</p>'+
-  '<div class="faq" style="margin-top:16px"><details><summary>¿Cómo pago?</summary><p>Por Bizum. Haces el pedido en la web, te enseño el importe y el número, y preparo tu lámina en cuanto me llega el pago.</p></details><details><summary>¿Cuánto tarda mi pedido?</summary><p>Tu lámina sale en 48 h laborables. En España peninsular llega en 2 a 4 días.</p></details><details><summary>¿Las láminas llevan marco?</summary><p>No, se envían sin marco, en tubo o sobre rígido. Los tamaños son estándar (A5, A4, A3) para que encuentres marco fácilmente.</p></details><details><summary>¿Puedo devolver una lámina?</summary><p>Sí, tienes 14 días desde que la recibes. Escríbeme y lo vemos.</p></details><details><summary>¿Haces encargos?</summary><p>Sí, de vez en cuando abro huecos para ilustraciones personalizadas. Pregúntame.</p></details></div><p class="pequeno suave">Plazos y condiciones de ejemplo.</p></div>'+
+  '<div class="faq" style="margin-top:16px"><details><summary>¿Cómo pago?</summary><p>Por Bizum. Haces el pedido en la web, te enseño el importe y el número, y preparo tu pedido en cuanto me llega el pago.</p></details><details><summary>¿Cuánto tarda mi pedido?</summary><p>Lo preparo en cuanto me llega el Bizum y te aviso cuando sale. En España peninsular suele llegar en 2 a 4 días.</p></details><details><summary>¿Las láminas llevan marco?</summary><p>No, se envían sin marco, en tubo o sobre rígido. Los tamaños son estándar (A5, A4, A3) para que encuentres marco fácilmente.</p></details><details><summary>¿Puedo devolver una lámina?</summary><p>Sí, tienes 14 días desde que la recibes. Escríbeme y lo vemos.</p></details><details><summary>¿Haces encargos?</summary><p>Sí, de vez en cuando abro huecos para ilustraciones personalizadas. Pregúntame.</p></details></div><p class="pequeno suave">Plazos y condiciones de ejemplo.</p></div>'+
   '<form class="form-contacto" id="form-contacto" novalidate><label for="c-nombre">Tu nombre<input class="campo" id="c-nombre" autocomplete="name" required></label><label for="c-email">Tu email<input class="campo" id="c-email" type="email" autocomplete="email" required></label><label for="c-mensaje">Mensaje<textarea class="campo" id="c-mensaje" required></textarea></label><div><button class="boton principal" type="submit">Enviar mensaje</button></div><div id="c-ok" class="mensaje-ok pequeno" hidden>Mensaje enviado. Te contesto en uno o dos días.</div></form></div></section>';
 };
 
@@ -524,19 +552,19 @@ vistas.pedido=function(){
    '<label for="p-dir">Dirección<input class="campo" id="p-dir" autocomplete="street-address" required maxlength="160" placeholder="Calle, número, piso"></label>'+
    '<div class="tres-campos"><label for="p-cp">Código postal<input class="campo" id="p-cp" autocomplete="postal-code" inputmode="numeric" required maxlength="5" pattern="[0-9]{5}"></label><label for="p-ciudad">Ciudad<input class="campo" id="p-ciudad" autocomplete="address-level2" required maxlength="60"></label><label for="p-prov">Provincia<input class="campo" id="p-prov" autocomplete="address-level1" required maxlength="60"></label></div>'+
    '<label for="p-notas">Notas (opcional)<textarea class="campo" id="p-notas" maxlength="400" placeholder="¿Es un regalo? ¿Algo que deba saber?"></textarea></label>'+
-   '<div class="nota"><strong>Cómo se paga:</strong> al hacer el pedido te enseño el importe y a quién enviar el Bizum. Preparo tu lámina en cuanto lo reciba.</div>'+
+   '<div class="nota"><strong>Cómo se paga:</strong> al hacer el pedido te enseño el importe y a quién enviar el Bizum. Preparo tu pedido en cuanto lo reciba.</div>'+
    '<p class="pequeno" id="p-error" style="color:var(--rosa-texto)" hidden></p>'+
    '<p class="oculto"><label for="p-bot">No rellenes esto<input id="p-bot" tabindex="-1" autocomplete="off"></label></p><div><button class="boton principal" type="submit" id="p-enviar">Hacer pedido · '+f(t.total)+'</button></div>'+
   '</form>'+
-  '<aside class="resumen" aria-label="Resumen del pedido"><h2 class="subtitulo">Tu pedido</h2><ul class="mini-lineas">'+carrito.map(function(x){var l=buscar(x.id);return '<li><span>«'+esc(l.nombre)+'» '+x.tam+' × '+x.cant+'</span><span>'+f(precio(l,x.tam)*x.cant)+'</span></li>';}).join("")+'</ul><dl><dt>Subtotal</dt><dd>'+f(t.subtotal)+'</dd><dt>Envío</dt><dd>'+(t.envio?f(t.envio):"Gratis")+'</dd><dt class="total">Total</dt><dd class="total">'+f(t.total)+'</dd></dl><p class="pequeno suave">Pago por Bizum. IVA incluido.</p></aside></div></div></section>';
+  '<aside class="resumen" aria-label="Resumen del pedido"><h2 class="subtitulo">Tu pedido</h2><ul class="mini-lineas">'+carrito.map(function(x){var l=buscar(x.id);return '<li><span>«'+esc(l.nombre)+'» '+esc(x.tam)+' × '+x.cant+'</span><span>'+f(precio(l,x.tam)*x.cant)+'</span></li>';}).join("")+'</ul><dl><dt>Subtotal</dt><dd>'+f(t.subtotal)+'</dd><dt>Envío</dt><dd>'+(t.envio?f(t.envio):"Gratis")+'</dd><dt class="total">Total</dt><dd class="total">'+f(t.total)+'</dd></dl><p class="pequeno suave">Pago por Bizum. IVA incluido.</p></aside></div></div></section>';
 };
 vistas["pedido-hecho"]=function(){
   var p=ultimoPedido;
-  if(!p)return '<section><div class="contenedor"><div class="vacio"><h1 class="titulo">No hay ningún pedido reciente</h1><a class="boton principal" href="#laminas">Ver láminas</a></div></div></section>';
+  if(!p)return '<section><div class="contenedor"><div class="vacio"><h1 class="titulo">No hay ningún pedido reciente</h1><a class="boton principal" href="#laminas">Ver la tienda</a></div></div></section>';
   return '<section><div class="contenedor"><div class="hecho"><span class="etiqueta suave">Pedido '+esc(p.numero)+'</span><h1 class="titulo">¡Gracias, '+esc(p.cliente.nombre.split(" ")[0])+'!</h1><p>Tu pedido está reservado. Solo falta el pago:</p>'+bizumHtml(p.total,p.numero)+
   '<p class="pequeno suave">Ya me ha llegado tu pedido. Si tienes cualquier duda, escríbeme.</p>'+
-  '<div class="panel"><h2 class="subtitulo" style="font-size:18px">Resumen</h2><ul class="mini-lineas">'+p.lineas.map(function(x){return '<li><span>«'+esc(x.nombre)+'» '+esc(x.tam)+' × '+x.cant+'</span><span>'+f(x.precio*x.cant)+'</span></li>';}).join("")+'<li><span>Envío</span><span>'+(p.envio?f(p.envio):"Gratis")+'</span></li><li class="total"><span>Total</span><span>'+f(p.total)+'</span></li></ul><p class="pequeno suave">Envío a: '+esc(p.cliente.direccion)+', '+esc(p.cliente.cp)+' '+esc(p.cliente.ciudad)+' ('+esc(p.cliente.provincia)+')</p></div>'+
-  '<div><a class="boton secundario" href="#laminas">Seguir mirando láminas</a></div></div></div></section>';
+  '<div class="panel"><h2 class="subtitulo" style="font-size:18px">Resumen</h2><ul class="mini-lineas">'+p.lineas.map(function(x){return '<li><span>'+esc(x.nombre)+' '+esc(x.tam)+' × '+x.cant+'</span><span>'+f(x.precio*x.cant)+'</span></li>';}).join("")+'<li><span>Envío</span><span>'+(p.envio?f(p.envio):"Gratis")+'</span></li><li class="total"><span>Total</span><span>'+f(p.total)+'</span></li></ul><p class="pequeno suave">Envío a: '+esc(p.cliente.direccion)+', '+esc(p.cliente.cp)+' '+esc(p.cliente.ciudad)+' ('+esc(p.cliente.provincia)+')</p></div>'+
+  '<div><a class="boton secundario" href="#laminas">Seguir mirando</a></div></div></div></section>';
 };
 function enlazarPedido(){
   document.querySelectorAll("[data-copiar]").forEach(function(b){b.onclick=function(){var t=b.getAttribute("data-copiar");try{navigator.clipboard.writeText(t).then(function(){aviso("Copiado: "+t);},function(){aviso(t);});}catch(e){aviso(t);}};});
@@ -548,29 +576,47 @@ function enlazarPedido(){
     if(document.getElementById("p-bot").value)return;
     var pedido={numero:numeroPedido(),fecha:new Date().toISOString(),estado:"pendiente",
       cliente:{nombre:v("p-nombre"),telefono:v("p-tel"),email:v("p-email"),direccion:v("p-dir"),cp:v("p-cp"),ciudad:v("p-ciudad"),provincia:v("p-prov"),notas:v("p-notas")},
-      lineas:carrito.map(function(x){var l=buscar(x.id);return {id:l.id,nombre:l.nombre,tam:x.tam,cant:x.cant,precio:precio(l,x.tam)};}),
+      lineas:carrito.map(function(x){var l=buscar(x.id);return {id:l.id,nombre:tipoDe(l)+" «"+l.nombre+"»",tam:x.tam,cant:x.cant,precio:precio(l,x.tam)};}),
       subtotal:t.subtotal,envio:t.envio,total:t.total,ejemplo:modoEjemplo};
     var btn=document.getElementById("p-enviar");btn.disabled=true;btn.textContent="Enviando…";
-    var detalle=pedido.lineas.map(function(x){return "«"+x.nombre+"» "+x.tam+" x "+x.cant+" = "+f(x.precio*x.cant);}).join("\n")+"\nEnvío: "+(pedido.envio?f(pedido.envio):"gratis");
+    var detalle=pedido.lineas.map(function(x){return x.nombre+" "+x.tam+" x "+x.cant+" = "+f(x.precio*x.cant);}).join("\n")+"\nEnvío: "+(pedido.envio?f(pedido.envio):"gratis");
     try{await enviarForm("pedido",{numero:pedido.numero,total:f(pedido.total),nombre:pedido.cliente.nombre,email:pedido.cliente.email,telefono:pedido.cliente.telefono,direccion:pedido.cliente.direccion,cp:pedido.cliente.cp,ciudad:pedido.cliente.ciudad,provincia:pedido.cliente.provincia,notas:pedido.cliente.notas,detalle:detalle,ejemplo:pedido.ejemplo?"Sí (láminas de ejemplo)":"No"});pedido.guardado=true;}
     catch(ex){btn.disabled=false;btn.textContent="Hacer pedido · "+f(t.total);er.textContent="No se ha podido enviar el pedido (error: "+((ex&&ex.codigo)||"desconocido")+"). Vuelve a intentarlo en un momento o escríbeme por Instagram.";er.hidden=false;return;}
     ultimoPedido=pedido;carrito=[];guardar();location.hash="#pedido-hecho";
   });
+}
+// ---------- Carrusel de portada ----------
+var carruselTimer=null;
+function enlazarCarrusel(){
+  clearInterval(carruselTimer);
+  var c=document.getElementById("carrusel");if(!c)return;
+  var ds=c.querySelectorAll(".diapo"),ps=c.querySelectorAll(".punto"),pie=document.getElementById("pie-carrusel"),i=0,pausa=false;
+  if(ds.length<2)return;
+  function ir(n){ds[i].classList.remove("activa");ds[i].setAttribute("tabindex","-1");ds[i].setAttribute("aria-hidden","true");if(ps[i])ps[i].removeAttribute("aria-current");
+    i=(n+ds.length)%ds.length;
+    ds[i].classList.add("activa");ds[i].removeAttribute("tabindex");ds[i].removeAttribute("aria-hidden");if(ps[i])ps[i].setAttribute("aria-current","true");
+    pie.textContent="«"+ds[i].getAttribute("data-nombre")+"»"+(modoEjemplo?" · Ejemplo":"");}
+  ps.forEach(function(p){p.addEventListener("click",function(){ir(+p.getAttribute("data-i"));});});
+  c.addEventListener("mouseenter",function(){pausa=true;});c.addEventListener("mouseleave",function(){pausa=false;});
+  c.addEventListener("focusin",function(){pausa=true;});c.addEventListener("focusout",function(){pausa=false;});
+  var quieto=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!quieto)carruselTimer=setInterval(function(){if(!pausa&&!document.hidden&&document.getElementById("carrusel")===c)ir(i+1);},4500);
 }
 // ---------- Router ----------
 function ruta(){
   var h=(location.hash||"#inicio").slice(1),v=document.getElementById("vista"),html,titulo="Tienda Espacio Androide";
   if(h.indexOf("lamina-")===0){var l=buscar(h.slice(7));html=l?ficha(l):catalogo(null);if(l)titulo="«"+l.nombre+"» · Espacio Androide";}
   else if(h.indexOf("coleccion-")===0){html=catalogo(h.slice(10));}
+  else if(h.indexOf("tipo-")===0){html=catalogo(h.slice(5),true);}
   else{html=(vistas[h]||vistas.inicio)();}
   document.title=titulo;
   v.innerHTML=html;
-  var sec=(h.indexOf("lamina")===0||h.indexOf("coleccion")===0)?"laminas":h;
+  var sec=(h.indexOf("lamina")===0||h.indexOf("coleccion")===0||h.indexOf("tipo-")===0||h==="laminas")?"colecciones":h;
   document.querySelectorAll("nav.menu a").forEach(function(a){if(a.getAttribute("data-ruta")===sec)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   document.getElementById("menu").classList.remove("abierto");document.getElementById("boton-menu").setAttribute("aria-expanded","false");
   document.getElementById("aviso-demo").hidden=!modoEjemplo;
   if(!ruta.mismo)window.scrollTo(0,0);
-  enlazar();enlazarPedido();
+  enlazar();enlazarPedido();enlazarCarrusel();
 }
 function enlazar(){
   var fc=document.getElementById("form-compra");
@@ -614,8 +660,10 @@ Promise.all([
   var usados={};
   REALES=(Array.isArray(lj.laminas)?lj.laminas:[]).filter(function(x){return x&&x.nombre&&x.visible!==false;}).map(function(x){
     var id=slug(x.nombre)||"lamina";while(usados[id])id+="-2";usados[id]=1;
-    var p={};if(n2(x.precio_a5))p.A5=n2(x.precio_a5);if(n2(x.precio_a4))p.A4=n2(x.precio_a4);if(n2(x.precio_a3))p.A3=n2(x.precio_a3);
-    return {id:id,nombre:String(x.nombre),col:String(x.coleccion||""),desc:String(x.descripcion||""),precios:p,sello:String(x.sello||""),imagen:String(x.imagen||""),ejemplo:false};
+    var ops=[],vistos={};
+    (Array.isArray(x.variantes)?x.variantes:[]).forEach(function(v){var nm=String(v&&v.nombre||"").trim();if(!nm||vistos[nm])return;vistos[nm]=1;ops.push({id:nm,detalle:String(v.detalle||""),precio:n2(v.precio)});});
+    if(!ops.length)ops=TAMANOS.map(function(t){return {id:t.id,detalle:t.medida,precio:n2(x["precio_"+t.id.toLowerCase()])};});
+    return {id:id,nombre:String(x.nombre),tipo:String(x.tipo||"Lámina"),col:String(x.coleccion||""),desc:String(x.descripcion||""),opciones:ops,sello:String(x.sello||""),imagen:String(x.imagen||""),ejemplo:false};
   });
   cargado=true;aplicar();refrescar();
   var bg=document.querySelector(".banda-envio .etiqueta");if(bg){if(AJUSTES.envioGratis>0)bg.textContent="Envío gratis a partir de "+f(AJUSTES.envioGratis);else bg.parentNode.hidden=true;}
