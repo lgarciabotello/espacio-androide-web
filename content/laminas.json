@@ -16,7 +16,10 @@
       "coleccion": "Ubicación: pasión futbolera",
       "precio_a3": 16,
       "precio_a4": 14,
-      "precio_a5": 12
+      "precio_a5": 12,
+      "fotos": [
+        "/img/laminas/ath-siin-titulo.png"
+      ]
     },
     {
       "visible": true,
@@ -25,27 +28,36 @@
       "coleccion": "Ubicación: pasión futbolera",
       "precio_a5": 12,
       "precio_a4": 14,
-      "precio_a3": 16
+      "precio_a3": 16,
+      "fotos": [
+        "/img/laminas/escudos-futbol-8.png"
+      ]
     },
     {
-      "visible": true,
-      "imagen": "/img/laminas/4.png",
-      "nombre": "Good Food, Good Mood",
       "coleccion": "Casita Bonita",
+      "nombre": "Good Food, Good Mood",
+      "precio_a3": 17,
+      "precio_a4": 14,
       "descripcion": "Se entiende a la perfección y si eres una de esas personas a las que la comida les cambia el ánimo... ¡bienvenidxs!\n\nEsta lamina pertenece a la colección \"Casita Bonita\" y nace con la idea de tener una casa alegre y personalizada, llena de color... ¡qué la vida ya es muy gris! ",
       "precio_a5": 10,
-      "precio_a4": 14,
-      "precio_a3": 17
+      "fotos": [
+        "/img/laminas/escudos-futbol-7.png"
+      ],
+      "visible": true,
+      "imagen": "/img/laminas/4.png"
     },
     {
-      "visible": true,
-      "imagen": "/img/laminas/3.png",
-      "nombre": "Cheers.",
       "coleccion": "Casita Bonita",
+      "nombre": "Cheers.",
+      "precio_a3": 12,
+      "precio_a4": 10,
       "descripcion": "Nada mejor que brindar juntos, en la cocina, en el salón... ¡o donde quieras!\n\nEsta lamina pertenece a la colección \"Casita Bonita\" y nace con la idea de tener una casa alegre y personalizada, llena de color... ¡qué la vida ya es muy gris! ",
       "precio_a5": 7,
-      "precio_a4": 10,
-      "precio_a3": 12
+      "fotos": [
+        "/img/laminas/escudos-futbol-6.png"
+      ],
+      "visible": true,
+      "imagen": "/img/laminas/3.png"
     },
     {
       "visible": true,
