@@ -48,3 +48,39 @@ collections:
           - { label: "Móvil para el Bizum", name: bizum_telefono, widget: string, required: false, hint: "Se enseña a quien hace un pedido." }
           - { label: "Nombre que verán en el Bizum", name: bizum_nombre, widget: string, required: false }
           - { label: "Enseñar láminas de ejemplo mientras no haya ninguna tuya", name: mostrar_ejemplos, widget: boolean, default: true }
+      - name: textos
+        label: Textos de la web
+        file: content/textos.json
+        format: json
+        fields:
+          - { label: "Portada · línea pequeña de arriba", name: portada_etiqueta, widget: string, hint: "Sale en mayúsculas." }
+          - { label: "Portada · titular", name: portada_titular, widget: string }
+          - { label: "Portada · texto", name: portada_texto, widget: text }
+          - label: "Portada · franja de tres frases"
+            name: ventajas
+            widget: list
+            label_singular: frase
+            max: 3
+            summary: "{{fields.titulo}}"
+            fields:
+              - { label: "Título", name: titulo, widget: string }
+              - { label: "Texto", name: texto, widget: string, required: false }
+          - { label: "Novedades · línea pequeña", name: novedades_etiqueta, widget: string }
+          - { label: "Novedades · título", name: novedades_titulo, widget: string }
+          - { label: "Boletín · línea pequeña", name: boletin_etiqueta, widget: string }
+          - { label: "Boletín · título", name: boletin_titulo, widget: string }
+          - { label: "Boletín · texto", name: boletin_texto, widget: string }
+          - { label: "Sobre mí · titular", name: sobre_mi_titular, widget: string }
+          - { label: "Sobre mí · texto", name: sobre_mi_texto, widget: text, hint: "Deja una línea en blanco para separar párrafos." }
+          - { label: "Sobre mí · tu foto (vertical)", name: sobre_mi_foto, widget: image, required: false, choose_url: false }
+          - { label: "Contacto · titular", name: contacto_titular, widget: string }
+          - { label: "Contacto · texto", name: contacto_texto, widget: text }
+          - label: "Contacto · preguntas frecuentes"
+            name: preguntas
+            widget: list
+            label_singular: pregunta
+            summary: "{{fields.pregunta}}"
+            fields:
+              - { label: "Pregunta", name: pregunta, widget: string }
+              - { label: "Respuesta", name: respuesta, widget: text }
+          - { label: "Pie de página · frase", name: pie_texto, widget: string }
