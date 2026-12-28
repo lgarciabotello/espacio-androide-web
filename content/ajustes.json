@@ -1,7 +1,7 @@
 {
-  "envio": 4.5,
-  "envio_gratis": 40,
-  "bizum_telefono": "",
-  "bizum_nombre": "",
+  "envio": 3,
+  "envio_gratis": 30,
+  "bizum_telefono": "+34 675538043",
+  "bizum_nombre": "Laura García",
   "mostrar_ejemplos": true
 }
