@@ -1,3 +1,24 @@
 {
-  "laminas": []
+  "laminas": [
+    {
+      "visible": true,
+      "nombre": "Encarcados a todo color",
+      "imagen": "/img/laminas/8.png",
+      "coleccion": "Casita Bonita",
+      "descripcion": "Enmarcados a todo color acompaña a Cool People Live Here\nEsta lámina es personalizable, eliges la combinación de colores y la imagen que quieres que aparezca, el resto es trabajo mío.\n\nEsta lamina pertenece a la colección \"Casita Bonita\" y nace con la idea de tener una casa alegre y personalizada, llena de color... ¡qué la vida ya es muy gris! ",
+      "precio_a5": 10,
+      "precio_a4": 14,
+      "precio_a3": 18
+    },
+    {
+      "visible": true,
+      "nombre": "Cool People Live Here",
+      "imagen": "/img/laminas/7.png",
+      "coleccion": "Casita bonita",
+      "descripcion": "Cool People Live Here acompaña a \"Enmarcados a todo color\".\n\nEsta lamina pertenece a la colección \"Casita Bonita\" y nace con la idea de tener una casa alegre y personalizada, llena de color... ¡qué la vida ya es muy gris! ",
+      "precio_a5": 7,
+      "precio_a4": 12,
+      "precio_a3": 16
+    }
+  ]
 }
