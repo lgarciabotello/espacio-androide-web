@@ -30,7 +30,14 @@ collections:
             add_to_top: true
             fields:
               - { label: "Nombre (sin comillas)", name: nombre, widget: string }
-              - { label: "Imagen (vertical 4:5, JPG o PNG)", name: imagen, widget: image, required: false, choose_url: false }
+              - { label: "Foto principal (vertical 4:5, JPG o PNG)", name: imagen, widget: image, required: false, choose_url: false }
+              - label: "Más fotos"
+                name: fotos
+                widget: list
+                required: false
+                label_singular: foto
+                hint: "Otras fotos de esta lámina: detalles, enmarcada, en una pared... Salen en su ficha y se pueden pasar."
+                field: { label: "Foto", name: foto, widget: image, choose_url: false }
               - { label: "Colección", name: coleccion, widget: string, required: false, hint: "Por ejemplo Órbita. Las láminas con la misma colección se agrupan solas." }
               - { label: "Descripción", name: descripcion, widget: text, required: false }
               - { label: "Precio A5 (€)", name: precio_a5, widget: number, value_type: float, min: 0, step: 0.5, required: false, hint: "Déjalo vacío si no vendes este tamaño." }
