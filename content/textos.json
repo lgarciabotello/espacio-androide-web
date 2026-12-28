@@ -1,28 +1,52 @@
 {
-  "portada_etiqueta": "Ilustración · Láminas",
-  "portada_titular": "Creaciones que vienen de mi espacio",
-  "portada_texto": "Una mente creativa necesita una salida, y esta es la mía. Todo lo que imagino y mi mano consigue dibujar acaba aquí.",
-  "ventajas": [
-    { "titulo": "Dibujado por mí", "texto": "Cada diseño sale de mi iPad, línea a línea." },
-    { "titulo": "Hecho con mimo", "texto": "Materiales cuidados y cada pedido preparado a mano." },
-    { "titulo": "Bien protegido", "texto": "Te lo envío con cariño y bien embalado." }
-  ],
-  "novedades_etiqueta": "Lo último que he creado",
-  "novedades_titulo": "Novedades",
   "boletin_etiqueta": "Cartas desde el espacio",
-  "boletin_titulo": "Entérate antes que nadie",
-  "boletin_texto": "Una carta cuando haya algo nuevo. Nada más.",
-  "sobre_mi_titular": "Hola, soy Laura",
-  "sobre_mi_texto": "Dibujo en mi iPad desde hace años, casi siempre de noche: cosas de casa, de Bilbao, de Zaragoza y de todo lo que me rodea.\n\nEspacio Androide es el rincón donde esos dibujos dejan la pantalla y se convierten en láminas e ilustraciones para tu casa o para regalar.\n\nCada pedido lo preparo yo, con cariño y una tarjeta escrita a mano.",
+  "portada_texto": "Una mente creativa necesita una salida, y esta es la mía. Todo lo que imagino y mi mano consigue dibujar acaba aquí, para acabar dando toque personal a los espacios que habitamos.",
   "sobre_mi_foto": "",
-  "contacto_titular": "Escríbeme",
-  "contacto_texto": "¿Una duda sobre tu pedido, un encargo o una colaboración? Te contesto en uno o dos días.",
+  "portada_titular": "Creaciones que vienen de mi espacio",
+  "boletin_titulo": "Entérate antes que nadie",
+  "sobre_mi_texto": "Dibujo en mi iPad desde hace años, casi siempre de noche: cosas de casa, de Bilbao, de Zaragoza y de todo lo que me rodea.\n\nEspacio Androide es el rincón donde esos dibujos dejan la pantalla y se convierten en láminas e ilustraciones para tu casa o para regalar.\n\nCada pedido lo preparo yo, con cariño y una tarjeta escrita a mano.",
   "preguntas": [
-    { "pregunta": "¿Cómo pago?", "respuesta": "Por Bizum. Haces el pedido en la web, te enseño el importe y el número, y preparo tu pedido en cuanto me llega el pago." },
-    { "pregunta": "¿Cuánto tarda mi pedido?", "respuesta": "Lo preparo en cuanto me llega el Bizum y te aviso cuando sale. En España peninsular suele llegar en 2 a 4 días." },
-    { "pregunta": "¿Las láminas llevan marco?", "respuesta": "No, se envían sin marco, en tubo o sobre rígido. Los tamaños son estándar (A5, A4, A3) para que encuentres marco fácilmente." },
-    { "pregunta": "¿Puedo devolver una lámina?", "respuesta": "Sí, tienes 14 días desde que la recibes. Escríbeme y lo vemos." },
-    { "pregunta": "¿Haces encargos?", "respuesta": "Sí, de vez en cuando abro huecos para ilustraciones personalizadas. Pregúntame." }
+    {
+      "pregunta": "¿Cómo pago?",
+      "respuesta": "Por Bizum. Haces el pedido en la web, te enseño el importe y el número, y preparo tu pedido en cuanto me llega el pago."
+    },
+    {
+      "pregunta": "¿Cuánto tarda mi pedido?",
+      "respuesta": "Lo preparo en cuanto me llega el Bizum y te aviso cuando sale. En España peninsular suele llegar en 2 a 4 días."
+    },
+    {
+      "pregunta": "¿Las láminas llevan marco?",
+      "respuesta": "No, se envían sin marco, en tubo o sobre rígido. Los tamaños son estándar (A5, A4, A3) para que encuentres marco fácilmente."
+    },
+    {
+      "pregunta": "¿Puedo devolver una lámina?",
+      "respuesta": "Sí, tienes 14 días desde que la recibes. Escríbeme y lo vemos."
+    },
+    {
+      "pregunta": "¿Haces encargos?",
+      "respuesta": "Sí, de vez en cuando abro huecos para ilustraciones personalizadas. Pregúntame."
+    }
   ],
-  "pie_texto": "Todo lo que pasa entre mi iPad y yo, hecho para tu casa."
+  "sobre_mi_titular": "Hola, soy Laura",
+  "novedades_etiqueta": "Lo último que he creado",
+  "pie_texto": "Todo lo que pasa entre mi iPad y yo, hecho para tu casa.",
+  "ventajas": [
+    {
+      "titulo": "Dibujado por mí",
+      "texto": "Cada diseño sale de mi cabeza, pasa por mi iPad línea a línea y acaba allí donde se quiera."
+    },
+    {
+      "titulo": "Hecho con mimo",
+      "texto": "Este es mi hobby y lo seguiré haciendo mientras me aporte paz, calma y bienestar. Por ello está con mimo, ya que es parte de mi autocuidado. Preparado a mano."
+    },
+    {
+      "titulo": "Bien protegido",
+      "texto": "Te lo envío con cariño y bien embalado."
+    }
+  ],
+  "contacto_texto": "¿Una duda sobre tu pedido, un encargo o una colaboración? Te contesto en uno o dos días.",
+  "novedades_titulo": "Novedades",
+  "portada_etiqueta": "Ilustración · Láminas",
+  "boletin_texto": "Una carta cuando haya algo nuevo. Nada más.",
+  "contacto_titular": "Escríbeme"
 }
