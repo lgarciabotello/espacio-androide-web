@@ -318,7 +318,7 @@ select.campo{appearance:auto}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <nav class="menu etiqueta" id="menu" aria-label="Principal">
-      <a href="#laminas" data-ruta="laminas">Tienda</a>
+      <a href="#colecciones" data-ruta="colecciones">Colecciones</a>
       <a href="#sobre-mi" data-ruta="sobre-mi">Sobre mí</a>
       <a href="#contacto" data-ruta="contacto">Contacto</a>
     </nav>
@@ -341,7 +341,8 @@ select.campo{appearance:auto}
     <div>
       <span class="etiqueta">Tienda</span>
       <ul class="pequeno">
-        <li><a href="#laminas">Toda la tienda</a></li>
+        <li><a href="#colecciones">Colecciones</a></li>
+        <li><a href="#laminas">Verlo todo</a></li>
         <li><a href="#carrito">Carrito</a></li>
         <li><a href="#contacto">Envíos y preguntas</a></li>
       </ul>
@@ -463,7 +464,7 @@ function avisoDueno(){return "";}
 vistas.inicio=function(){
   var cs=colecciones(),pasan=LAMINAS.filter(function(l){return !l.imagen||/^\/img\//.test(l.imagen);}).slice(0,8);
   var portadaObra=pasan.length?'<div class="obra" id="carrusel"><svg class="orbita" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="49" ry="30" transform="rotate(-16 50 50)" fill="none" stroke="var(--ciruela)" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg><div class="lienzo">'+pasan.map(function(l,i){return '<a class="diapo'+(i?'':' activa')+'" href="#lamina-'+esc(l.id)+'" aria-label="Ver «'+esc(l.nombre)+'»"'+(i?' tabindex="-1" aria-hidden="true"':'')+' data-nombre="'+esc(l.nombre)+'">'+imagen(l)+'</a>';}).join("")+'</div><div class="pie-obra"><p class="pequeno suave" id="pie-carrusel">«'+esc(pasan[0].nombre)+'»'+(modoEjemplo?" · Ejemplo":"")+'</p>'+(pasan.length>1?'<div class="puntos" role="group" aria-label="Elegir imagen">'+pasan.map(function(l,i){return '<button type="button" class="punto" data-i="'+i+'" aria-label="Ver «'+esc(l.nombre)+'»"'+(i?'':' aria-current="true"')+'></button>';}).join("")+'</div>':'')+'</div></div>':'';
-  return avisoDueno()+'<section class="portada"><div class="contenedor"><div class="texto"><span class="etiqueta suave">Ilustración · Láminas</span><h1 class="display">Creaciones que vienen de mi espacio</h1><p class="cuerpo">Una mente creativa necesita una salida, y esta es la mía. Todo lo que imagino y mi mano consigue dibujar acaba aquí.</p><div class="acciones"><a class="boton principal" href="#laminas">Ver la tienda</a><a class="boton secundario" href="#sobre-mi">Quién crea</a></div></div>'+portadaObra+'</div></section>'+
+  return avisoDueno()+'<section class="portada"><div class="contenedor"><div class="texto"><span class="etiqueta suave">Ilustración · Láminas</span><h1 class="display">Creaciones que vienen de mi espacio</h1><p class="cuerpo">Una mente creativa necesita una salida, y esta es la mía. Todo lo que imagino y mi mano consigue dibujar acaba aquí.</p><div class="acciones"><a class="boton principal" href="#colecciones">Ver colecciones</a><a class="boton secundario" href="#sobre-mi">Quién crea</a></div></div>'+portadaObra+'</div></section>'+
   '<div class="ventajas"><div class="contenedor"><ul>'+
    '<li>'+ico.lapiz+'<div><strong>Dibujado por mí</strong><span class="pequeno">Cada diseño sale de mi iPad, línea a línea.</span></div></li>'+
    '<li>'+ico.papel+'<div><strong>Hecho con mimo</strong><span class="pequeno">Materiales cuidados y cada pedido preparado a mano.</span></div></li>'+
@@ -474,15 +475,25 @@ vistas.inicio=function(){
   '<section style="padding-top:0"><div class="contenedor"><div class="boletin"><div><span class="etiqueta">Cartas desde el espacio</span><h2 class="titulo" style="margin-top:8px">Entérate antes que nadie</h2><p class="suave" style="margin-top:8px">Una carta cuando haya algo nuevo. Nada más.</p></div><form id="form-boletin" novalidate><label for="email-boletin" class="oculto">Tu email</label><input class="campo" id="email-boletin" type="email" placeholder="tu@email.com" autocomplete="email" required><button class="boton principal" type="submit">Apuntarme</button></form></div></div></section>';
 };
 function catalogo(s,porTipo){
-  var nom=s?(porTipo?(tipos().filter(function(t){return slug(t)===s;})[0]||null):nombreCol(s)):null;
-  var lista=nom?LAMINAS.filter(function(l){return porTipo?slug(tipoDe(l))===s:slug(l.col)===s;}):LAMINAS;
+  var sinCol=!porTipo&&s==="otras"&&!nombreCol("otras");
+  var nom=sinCol?"Otras creaciones":s?(porTipo?(tipos().filter(function(t){return slug(t)===s;})[0]||null):nombreCol(s)):null;
+  var lista=sinCol?LAMINAS.filter(function(l){return !slug(l.col);}):nom?LAMINAS.filter(function(l){return porTipo?slug(tipoDe(l))===s:slug(l.col)===s;}):LAMINAS;
   var cs=colecciones(),ts=tipos(),actual=nom?(porTipo?"#tipo-":"#coleccion-")+s:"#laminas";
   var bt=function(href,t){return '<a class="filtro" aria-current="'+(href===actual?"page":"false")+'" href="'+href+'">'+esc(t)+'</a>';};
   var chips=(ts.length>1?ts.map(function(t){return bt("#tipo-"+slug(t),plural(t));}).join(""):"")+(cs.length>1?cs.map(function(c){return bt("#coleccion-"+slug(c),c);}).join(""):"");
   var vacio=!lista.length?'<div class="vacio"><p class="suave">Todavía no hay nada aquí. Vuelve pronto.</p></div>':'';
-  var titulo=nom?(porTipo?plural(nom):"Colección "+esc(nom)):"Todo lo que he creado";
+  var titulo=sinCol?"Otras creaciones":nom?(porTipo?plural(nom):"Colección "+esc(nom)):"Todo lo que he creado";
+  if(sinCol)chips="";
   return avisoDueno()+'<section><div class="contenedor"><div class="encabezado-seccion"><div><span class="etiqueta">'+lista.length+' '+(lista.length===1?"diseño":"diseños")+'</span><h1 class="titulo">'+titulo+'</h1></div>'+(chips?'<div class="filtros">'+bt("#laminas","Todo")+chips+'</div>':'')+'</div>'+vacio+'<div class="cuadricula">'+lista.map(tarjeta).join("")+'</div></div></section>';
 }
+vistas.colecciones=function(){
+  if(!cargado)return '<section><div class="contenedor"><p class="suave">Cargando…</p></div></section>';
+  var cs=colecciones(),items=cs.map(function(c){var ls=LAMINAS.filter(function(l){return slug(l.col)===slug(c);});return {href:"#coleccion-"+slug(c),nombre:c,ls:ls};});
+  var sueltas=LAMINAS.filter(function(l){return !slug(l.col);});
+  if(sueltas.length)items.push({href:"#coleccion-otras",nombre:cs.length?"Otras creaciones":"Mis creaciones",ls:sueltas});
+  var tarj=function(it){var p=it.ls[0];return '<a class="tarjeta" href="'+it.href+'"><div class="imagen">'+(p?imagen(p):'')+marcaEj()+'</div><div class="info"><h2 class="subtitulo">'+esc(it.nombre)+'</h2><p class="pequeno suave">'+it.ls.length+' '+(it.ls.length===1?"diseño":"diseños")+'</p></div></a>';};
+  return '<section><div class="contenedor"><div class="encabezado-seccion"><div><span class="etiqueta">'+items.length+' '+(items.length===1?"colección":"colecciones")+'</span><h1 class="titulo">Colecciones</h1></div><a class="boton secundario" href="#laminas">Verlo todo</a></div>'+(items.length?'<div class="cuadricula colecciones-lista">'+items.map(tarj).join("")+'</div>':'<div class="vacio"><p class="suave">Todavía no hay nada aquí. Vuelve pronto.</p></div>')+'</div></section>';
+};
 vistas.laminas=function(){return catalogo(null);};
 function ficha(l){
   var ts=tamanosDe(l),def=ts.filter(function(t){return t.id==="A4";})[0]||ts[0],lam=esLamina(l);
@@ -490,7 +501,7 @@ function ficha(l){
   if(rel.length<2)rel=LAMINAS.filter(function(x){return x.id!==l.id;}).slice(0,4);
   var compra=ts.length?'<form id="form-compra" data-id="'+esc(l.id)+'"><fieldset class="opciones"><legend class="etiqueta">'+etiquetaOpcion(l)+'</legend>'+ts.map(function(t,i){return '<label class="opcion"><input type="radio" name="tam" id="tam-'+i+'" value="'+esc(t.id)+'"'+(t===def?" checked":"")+'><span><b style="font-weight:500">'+esc(t.id)+'</b>'+(t.detalle?'<small>'+esc(t.detalle)+'</small>':'')+'<small>'+f(t.precio)+'</small></span></label>';}).join("")+'</fieldset>'+
   '<div class="fila-compra" style="margin-top:24px"><div class="cantidad" role="group" aria-label="Cantidad"><button type="button" id="menos" aria-label="Quitar una">−</button><output id="cant">1</output><button type="button" id="mas" aria-label="Añadir una">+</button></div><button class="boton principal" type="submit">Añadir al carrito</button></div></form>':'<p class="nota">Agotado por ahora.</p>';
-  return '<div class="contenedor"><p class="migas pequeno"><a href="#laminas">Tienda</a> / <a href="#tipo-'+slug(tipoDe(l))+'">'+esc(plural(tipoDe(l)))+'</a>'+(l.col?' / <a href="#coleccion-'+slug(l.col)+'">Colección '+esc(l.col)+'</a>':'')+'</p>'+
+  return '<div class="contenedor"><p class="migas pequeno"><a href="#colecciones">Colecciones</a> / '+(l.col?'<a href="#coleccion-'+slug(l.col)+'">'+esc(l.col)+'</a>':'<a href="#coleccion-otras">Otras creaciones</a>')+'</p>'+
   '<div class="ficha"><div class="galeria"><div class="principal-img">'+imagen(l)+selloHtml(l)+marcaEj()+'</div></div>'+
   '<div class="detalle"><span class="etiqueta suave">'+esc(tipoDe(l))+(l.col?' · Colección '+esc(l.col):'')+'</span><h1>«'+esc(l.nombre)+'»</h1>'+(def?'<p class="precio" id="precio-ficha" style="font-size:22px">'+f(precio(l,def.id))+'</p>':'')+(l.desc?'<p class="descripcion">'+esc(l.desc)+'</p>':'')+compra+
   '<ul class="datos pequeno">'+(lam?'<li>'+ico.papel+'<span>Impresa en papel de calidad. Se envía sin marco.</span></li>':'')+'<li>'+ico.envio+'<span>Te lo envío bien protegido.'+(AJUSTES.envioGratis>0?' Envío gratis a partir de '+f(AJUSTES.envioGratis)+'.':'')+'</span></li><li>'+ico.lapiz+'<span>Diseño original de Espacio Androide.</span></li></ul>'+
@@ -600,7 +611,7 @@ function ruta(){
   else{html=(vistas[h]||vistas.inicio)();}
   document.title=titulo;
   v.innerHTML=html;
-  var sec=(h.indexOf("lamina")===0||h.indexOf("coleccion")===0||h.indexOf("tipo-")===0)?"laminas":h;
+  var sec=(h.indexOf("lamina")===0||h.indexOf("coleccion")===0||h.indexOf("tipo-")===0||h==="laminas")?"colecciones":h;
   document.querySelectorAll("nav.menu a").forEach(function(a){if(a.getAttribute("data-ruta")===sec)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   document.getElementById("menu").classList.remove("abierto");document.getElementById("boton-menu").setAttribute("aria-expanded","false");
   document.getElementById("aviso-demo").hidden=!modoEjemplo;
