@@ -2,6 +2,33 @@
   "laminas": [
     {
       "visible": true,
+      "nombre": "Ubicado en mi Athletic  (sin título)",
+      "imagen": "/img/laminas/ath-siin-titulo.png",
+      "coleccion": "Ubicación: pasión futbolera",
+      "precio_a3": 16,
+      "precio_a4": 14,
+      "precio_a5": 12
+    },
+    {
+      "visible": true,
+      "nombre": "Ubicado en mi Athletic ",
+      "imagen": "/img/laminas/athletic.png",
+      "coleccion": "Ubicación: pasión futbolera",
+      "precio_a3": 16,
+      "precio_a4": 14,
+      "precio_a5": 12
+    },
+    {
+      "visible": true,
+      "nombre": "Ubicado en mi Real Zaragoza",
+      "imagen": "/img/laminas/real-zaragoza.png",
+      "coleccion": "Ubicación: pasión futbolera",
+      "precio_a5": 12,
+      "precio_a4": 14,
+      "precio_a3": 16
+    },
+    {
+      "visible": true,
       "imagen": "/img/laminas/4.png",
       "nombre": "Good Food, Good Mood",
       "coleccion": "Casita Bonita",
