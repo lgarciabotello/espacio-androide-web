@@ -221,7 +221,7 @@ textarea.campo{min-height:140px;resize:vertical;width:100%}
 .dos-col{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:center}
 .dos-col .texto{display:flex;flex-direction:column;gap:var(--s3);min-width:0;max-width:60ch}
 .retrato{aspect-ratio:4/5;border-radius:var(--r-md);overflow:hidden;max-width:420px;width:100%;justify-self:center;position:relative}
-.retrato svg{width:100%;height:100%;display:block}
+.retrato svg,.retrato img{width:100%;height:100%;display:block;object-fit:cover}
 .form-contacto{display:flex;flex-direction:column;gap:var(--s3)}
 .form-contacto label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:400}
 .form-contacto .campo{width:100%;flex:none}
@@ -336,7 +336,7 @@ select.campo{appearance:auto}
     <div class="marca-pie">
       <img class="logo-claro" src="/assets/logo/espacio-androide-apilada.svg" alt="Espacio Androide" width="150" height="72">
       <img class="logo-oscuro" src="/assets/logo/espacio-androide-apilada-blanco.svg" alt="Espacio Androide" width="150" height="72">
-      <p class="pequeno suave" style="margin-top:16px;max-width:34ch">Todo lo que pasa entre mi iPad y yo, hecho para tu casa.</p>
+      <p class="pequeno suave" style="margin-top:16px;max-width:34ch" id="pie-texto">Todo lo que pasa entre mi iPad y yo, hecho para tu casa.</p>
     </div>
     <div>
       <span class="etiqueta">Tienda</span>
@@ -407,6 +407,11 @@ function arte(l,cuadrado){
 // ---------- Estado ----------
 var TAMANOS=[{id:"A5",medida:"14,8 × 21 cm"},{id:"A4",medida:"21 × 29,7 cm"},{id:"A3",medida:"29,7 × 42 cm"}];
 var PRECIOS_EJEMPLO={A5:12,A4:18,A3:26};
+var TEXTOS_BASE={"portada_etiqueta": "Ilustración · Láminas", "portada_titular": "Creaciones que vienen de mi espacio", "portada_texto": "Una mente creativa necesita una salida, y esta es la mía. Todo lo que imagino y mi mano consigue dibujar acaba aquí.", "ventajas": [{"titulo": "Dibujado por mí", "texto": "Cada diseño sale de mi iPad, línea a línea."}, {"titulo": "Hecho con mimo", "texto": "Materiales cuidados y cada pedido preparado a mano."}, {"titulo": "Bien protegido", "texto": "Te lo envío con cariño y bien embalado."}], "novedades_etiqueta": "Lo último que he creado", "novedades_titulo": "Novedades", "boletin_etiqueta": "Cartas desde el espacio", "boletin_titulo": "Entérate antes que nadie", "boletin_texto": "Una carta cuando haya algo nuevo. Nada más.", "sobre_mi_titular": "Hola, soy Laura", "sobre_mi_texto": "Dibujo en mi iPad desde hace años, casi siempre de noche: cosas de casa, de Bilbao, de Zaragoza y de todo lo que me rodea.\n\nEspacio Androide es el rincón donde esos dibujos dejan la pantalla y se convierten en láminas e ilustraciones para tu casa o para regalar.\n\nCada pedido lo preparo yo, con cariño y una tarjeta escrita a mano.", "sobre_mi_foto": "", "contacto_titular": "Escríbeme", "contacto_texto": "¿Una duda sobre tu pedido, un encargo o una colaboración? Te contesto en uno o dos días.", "preguntas": [{"pregunta": "¿Cómo pago?", "respuesta": "Por Bizum. Haces el pedido en la web, te enseño el importe y el número, y preparo tu pedido en cuanto me llega el pago."}, {"pregunta": "¿Cuánto tarda mi pedido?", "respuesta": "Lo preparo en cuanto me llega el Bizum y te aviso cuando sale. En España peninsular suele llegar en 2 a 4 días."}, {"pregunta": "¿Las láminas llevan marco?", "respuesta": "No, se envían sin marco, en tubo o sobre rígido. Los tamaños son estándar (A5, A4, A3) para que encuentres marco fácilmente."}, {"pregunta": "¿Puedo devolver una lámina?", "respuesta": "Sí, tienes 14 días desde que la recibes. Escríbeme y lo vemos."}, {"pregunta": "¿Haces encargos?", "respuesta": "Sí, de vez en cuando abro huecos para ilustraciones personalizadas. Pregúntame."}], "pie_texto": "Todo lo que pasa entre mi iPad y yo, hecho para tu casa."};
+var T=TEXTOS_BASE;
+function tx(k){var v=T[k];return (typeof v==="string"&&v.trim())?v:TEXTOS_BASE[k];}
+function lista(k,campos){var v=T[k];if(!Array.isArray(v))return TEXTOS_BASE[k];return v.filter(function(x){return x&&campos.every(function(c){return typeof x[c]==="string"&&x[c].trim();});});}
+function parrafos(t){return String(t).split(/\n\s*\n/).map(function(p){return p.trim();}).filter(Boolean).map(function(p){return "<p>"+esc(p).replace(/\n/g,"<br>")+"</p>";}).join("");}
 var AJUSTES={envio:4.5,envioGratis:40,bizumTelefono:"",bizumNombre:""};
 var REALES=[];          // láminas guardadas por Laura (db)
 var LAMINAS=EJEMPLOS;   // lo que se muestra
@@ -464,15 +469,13 @@ function avisoDueno(){return "";}
 vistas.inicio=function(){
   var cs=colecciones(),pasan=LAMINAS.filter(function(l){return !l.imagen||/^\/img\//.test(l.imagen);}).slice(0,8);
   var portadaObra=pasan.length?'<div class="obra" id="carrusel"><svg class="orbita" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="49" ry="30" transform="rotate(-16 50 50)" fill="none" stroke="var(--ciruela)" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg><div class="lienzo">'+pasan.map(function(l,i){return '<a class="diapo'+(i?'':' activa')+'" href="#lamina-'+esc(l.id)+'" aria-label="Ver «'+esc(l.nombre)+'»"'+(i?' tabindex="-1" aria-hidden="true"':'')+' data-nombre="'+esc(l.nombre)+'">'+imagen(l)+'</a>';}).join("")+'</div><div class="pie-obra"><p class="pequeno suave" id="pie-carrusel">«'+esc(pasan[0].nombre)+'»'+(modoEjemplo?" · Ejemplo":"")+'</p>'+(pasan.length>1?'<div class="puntos" role="group" aria-label="Elegir imagen">'+pasan.map(function(l,i){return '<button type="button" class="punto" data-i="'+i+'" aria-label="Ver «'+esc(l.nombre)+'»"'+(i?'':' aria-current="true"')+'></button>';}).join("")+'</div>':'')+'</div></div>':'';
-  return avisoDueno()+'<section class="portada"><div class="contenedor"><div class="texto"><span class="etiqueta suave">Ilustración · Láminas</span><h1 class="display">Creaciones que vienen de mi espacio</h1><p class="cuerpo">Una mente creativa necesita una salida, y esta es la mía. Todo lo que imagino y mi mano consigue dibujar acaba aquí.</p><div class="acciones"><a class="boton principal" href="#colecciones">Ver colecciones</a><a class="boton secundario" href="#sobre-mi">Quién crea</a></div></div>'+portadaObra+'</div></section>'+
+  return avisoDueno()+'<section class="portada"><div class="contenedor"><div class="texto"><span class="etiqueta suave">'+esc(tx("portada_etiqueta"))+'</span><h1 class="display">'+esc(tx("portada_titular"))+'</h1><p class="cuerpo">'+esc(tx("portada_texto"))+'</p><div class="acciones"><a class="boton principal" href="#colecciones">Ver colecciones</a><a class="boton secundario" href="#sobre-mi">Quién crea</a></div></div>'+portadaObra+'</div></section>'+
   '<div class="ventajas"><div class="contenedor"><ul>'+
-   '<li>'+ico.lapiz+'<div><strong>Dibujado por mí</strong><span class="pequeno">Cada diseño sale de mi iPad, línea a línea.</span></div></li>'+
-   '<li>'+ico.papel+'<div><strong>Hecho con mimo</strong><span class="pequeno">Materiales cuidados y cada pedido preparado a mano.</span></div></li>'+
-   '<li>'+ico.envio+'<div><strong>Bien protegido</strong><span class="pequeno">Te lo envío con cariño y bien embalado.</span></div></li>'+
+   lista("ventajas",["titulo"]).slice(0,3).map(function(v,i){return '<li>'+[ico.lapiz,ico.papel,ico.envio][i]+'<div><strong>'+esc(v.titulo)+'</strong><span class="pequeno">'+esc(v.texto||"")+'</span></div></li>';}).join("")+
   '</ul></div></div>'+
-  (LAMINAS.length?'<section><div class="contenedor"><div class="encabezado-seccion"><div><span class="etiqueta">Lo último que he creado</span><h2 class="titulo">Novedades</h2></div><a class="boton secundario" href="#laminas">Verlo todo</a></div><div class="cuadricula">'+LAMINAS.slice(0,4).map(tarjeta).join("")+'</div></div></section>':'')+
+  (LAMINAS.length?'<section><div class="contenedor"><div class="encabezado-seccion"><div><span class="etiqueta">'+esc(tx("novedades_etiqueta"))+'</span><h2 class="titulo">'+esc(tx("novedades_titulo"))+'</h2></div><a class="boton secundario" href="#laminas">Verlo todo</a></div><div class="cuadricula">'+LAMINAS.slice(0,4).map(tarjeta).join("")+'</div></div></section>':'')+
   (cs.length>=2?'<section style="padding-top:0"><div class="contenedor"><div class="colecciones">'+cs.slice(0,2).map(function(c,i){var n=LAMINAS.filter(function(l){return slug(l.col)===slug(c);}).length;return '<a class="coleccion '+(i?"turquesa":"lila")+'" href="#coleccion-'+slug(c)+'"><span class="etiqueta">Colección</span><h2 class="titulo">'+esc(c)+'</h2><p>'+n+' '+(n===1?"diseño":"diseños")+'</p><span class="boton secundario">Ver colección</span></a>';}).join("")+'</div></div></section>':'')+
-  '<section style="padding-top:0"><div class="contenedor"><div class="boletin"><div><span class="etiqueta">Cartas desde el espacio</span><h2 class="titulo" style="margin-top:8px">Entérate antes que nadie</h2><p class="suave" style="margin-top:8px">Una carta cuando haya algo nuevo. Nada más.</p></div><form id="form-boletin" novalidate><label for="email-boletin" class="oculto">Tu email</label><input class="campo" id="email-boletin" type="email" placeholder="tu@email.com" autocomplete="email" required><button class="boton principal" type="submit">Apuntarme</button></form></div></div></section>';
+  '<section style="padding-top:0"><div class="contenedor"><div class="boletin"><div><span class="etiqueta">'+esc(tx("boletin_etiqueta"))+'</span><h2 class="titulo" style="margin-top:8px">'+esc(tx("boletin_titulo"))+'</h2><p class="suave" style="margin-top:8px">'+esc(tx("boletin_texto"))+'</p></div><form id="form-boletin" novalidate><label for="email-boletin" class="oculto">Tu email</label><input class="campo" id="email-boletin" type="email" placeholder="tu@email.com" autocomplete="email" required><button class="boton principal" type="submit">Apuntarme</button></form></div></div></section>';
 };
 function catalogo(s,porTipo){
   var sinCol=!porTipo&&s==="otras"&&!nombreCol("otras");
@@ -522,11 +525,11 @@ vistas.carrito=function(){
 };
 vistas["sobre-mi"]=function(){
   var r={id:"retrato",nombre:"Retrato",fondo:"#F6E6EF",planeta:"#DDD3F2",anillo:"#A3E1DB",manchas:"#FFEFA0",semilla:11};
-  return '<section><div class="contenedor dos-col"><div class="texto"><span class="etiqueta suave">Sobre mí</span><h1 class="display" style="font-size:clamp(34px,5vw,48px)">Hola, soy Laura</h1><p>Dibujo en mi iPad desde hace años, casi siempre de noche: cosas de casa, de Bilbao, de Zaragoza y de todo lo que me rodea.</p><p>Espacio Androide es el rincón donde esos dibujos dejan la pantalla y se convierten en láminas e ilustraciones para tu casa o para regalar.</p><p>Cada pedido lo preparo yo, con cariño y una tarjeta escrita a mano.</p><p class="suave pequeno">Texto de ejemplo: cuéntame tu historia y lo escribimos con tu voz.</p><div><a class="boton principal" href="#laminas">Ver mis creaciones</a></div></div><div class="retrato">'+arte(r)+'<span class="marca-ejemplo">Aquí va tu foto</span></div></div></section>';
+  return '<section><div class="contenedor dos-col"><div class="texto"><span class="etiqueta suave">Sobre mí</span><h1 class="display" style="font-size:clamp(34px,5vw,48px)">'+esc(tx("sobre_mi_titular"))+'</h1>'+parrafos(tx("sobre_mi_texto"))+'<div><a class="boton principal" href="#laminas">Ver mis creaciones</a></div></div><div class="retrato">'+(/^\/img\/[^"'<>\s]+$/.test(T.sobre_mi_foto||"")?'<img src="'+esc(T.sobre_mi_foto)+'" alt="'+esc(tx("sobre_mi_titular"))+'">':arte(r))+'</div></div></section>';
 };
 vistas.contacto=function(){
-  return '<section><div class="contenedor dos-col" style="align-items:start"><div class="texto"><span class="etiqueta suave">Contacto</span><h1 class="titulo">Escríbeme</h1><p>¿Una duda sobre tu pedido, un encargo o una colaboración? Te contesto en uno o dos días.</p><p class="pequeno suave">También estoy en Instagram como <a href="https://www.instagram.com/espacioandroide/" target="_blank" rel="noopener" style="color:var(--rosa-texto)">@espacioandroide</a>.</p>'+
-  '<div class="faq" style="margin-top:16px"><details><summary>¿Cómo pago?</summary><p>Por Bizum. Haces el pedido en la web, te enseño el importe y el número, y preparo tu pedido en cuanto me llega el pago.</p></details><details><summary>¿Cuánto tarda mi pedido?</summary><p>Lo preparo en cuanto me llega el Bizum y te aviso cuando sale. En España peninsular suele llegar en 2 a 4 días.</p></details><details><summary>¿Las láminas llevan marco?</summary><p>No, se envían sin marco, en tubo o sobre rígido. Los tamaños son estándar (A5, A4, A3) para que encuentres marco fácilmente.</p></details><details><summary>¿Puedo devolver una lámina?</summary><p>Sí, tienes 14 días desde que la recibes. Escríbeme y lo vemos.</p></details><details><summary>¿Haces encargos?</summary><p>Sí, de vez en cuando abro huecos para ilustraciones personalizadas. Pregúntame.</p></details></div><p class="pequeno suave">Plazos y condiciones de ejemplo.</p></div>'+
+  return '<section><div class="contenedor dos-col" style="align-items:start"><div class="texto"><span class="etiqueta suave">Contacto</span><h1 class="titulo">'+esc(tx("contacto_titular"))+'</h1>'+parrafos(tx("contacto_texto"))+'<p class="pequeno suave">También estoy en Instagram como <a href="https://www.instagram.com/espacioandroide/" target="_blank" rel="noopener" style="color:var(--rosa-texto)">@espacioandroide</a>.</p>'+
+  (lista("preguntas",["pregunta","respuesta"]).length?'<div class="faq" style="margin-top:16px">'+lista("preguntas",["pregunta","respuesta"]).map(function(q){return '<details><summary>'+esc(q.pregunta)+'</summary>'+parrafos(q.respuesta)+'</details>';}).join("")+'</div>':'')+'</div>'+
   '<form class="form-contacto" id="form-contacto" novalidate><label for="c-nombre">Tu nombre<input class="campo" id="c-nombre" autocomplete="name" required></label><label for="c-email">Tu email<input class="campo" id="c-email" type="email" autocomplete="email" required></label><label for="c-mensaje">Mensaje<textarea class="campo" id="c-mensaje" required></textarea></label><div><button class="boton principal" type="submit">Enviar mensaje</button></div><div id="c-ok" class="mensaje-ok pequeno" hidden>Mensaje enviado. Te contesto en uno o dos días.</div></form></div></section>';
 };
 
@@ -653,8 +656,11 @@ function enviarForm(nombre,datos){
 function n2(v){var n=typeof v==="number"?v:Number(String(v==null?"":v).replace(",","."));return isFinite(n)&&n>0?n:null;}
 Promise.all([
   fetch("/content/laminas.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
-  fetch("/content/ajustes.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})
+  fetch("/content/ajustes.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}),
+  fetch("/content/textos.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})
 ]).then(function(res){
+  T=(res[2]&&typeof res[2]==="object")?res[2]:{};
+  document.getElementById("pie-texto").textContent=tx("pie_texto");
   var lj=res[0]||{},aj=res[1]||{};
   AJUSTES={envio:n2(aj.envio)||0,envioGratis:n2(aj.envio_gratis)||0,bizumTelefono:String(aj.bizum_telefono||""),bizumNombre:String(aj.bizum_nombre||""),mostrarEjemplos:aj.mostrar_ejemplos!==false};
   var usados={};
