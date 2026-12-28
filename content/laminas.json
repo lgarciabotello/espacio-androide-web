@@ -2,7 +2,27 @@
   "laminas": [
     {
       "visible": true,
-      "nombre": "Encarcados a todo color",
+      "imagen": "/img/laminas/4.png",
+      "nombre": "Good Food, Good Mood",
+      "coleccion": "Casita Bonita",
+      "descripcion": "Se entiende a la perfección y si eres una de esas personas a las que la comida les cambia el ánimo... ¡bienvenidxs!\n\nEsta lamina pertenece a la colección \"Casita Bonita\" y nace con la idea de tener una casa alegre y personalizada, llena de color... ¡qué la vida ya es muy gris! ",
+      "precio_a5": 10,
+      "precio_a4": 14,
+      "precio_a3": 17
+    },
+    {
+      "visible": true,
+      "imagen": "/img/laminas/3.png",
+      "nombre": "Cheers.",
+      "coleccion": "Casita Bonita",
+      "descripcion": "Nada mejor que brindar juntos, en la cocina, en el salón... ¡o donde quieras!\n\nEsta lamina pertenece a la colección \"Casita Bonita\" y nace con la idea de tener una casa alegre y personalizada, llena de color... ¡qué la vida ya es muy gris! ",
+      "precio_a5": 7,
+      "precio_a4": 10,
+      "precio_a3": 12
+    },
+    {
+      "visible": true,
+      "nombre": "Enmarcados a todo color",
       "imagen": "/img/laminas/8.png",
       "coleccion": "Casita Bonita",
       "descripcion": "Enmarcados a todo color acompaña a Cool People Live Here\nEsta lámina es personalizable, eliges la combinación de colores y la imagen que quieres que aparezca, el resto es trabajo mío.\n\nEsta lamina pertenece a la colección \"Casita Bonita\" y nace con la idea de tener una casa alegre y personalizada, llena de color... ¡qué la vida ya es muy gris! ",
