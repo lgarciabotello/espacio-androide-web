@@ -350,10 +350,6 @@ select.campo{appearance:auto}
   </div>
 </footer>
 
-<!-- Formularios para Netlify (no se ven; Netlify los detecta al publicar) -->
-<form name="pedido" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="numero"><input name="total"><input name="nombre"><input name="email"><input name="telefono"><input name="direccion"><input name="cp"><input name="ciudad"><input name="provincia"><textarea name="notas"></textarea><textarea name="detalle"></textarea><input name="ejemplo"></form>
-<form name="contacto" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="nombre"><input name="email"><textarea name="mensaje"></textarea></form>
-<form name="boletin" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="email"></form>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -557,7 +553,7 @@ function enlazarPedido(){
     var btn=document.getElementById("p-enviar");btn.disabled=true;btn.textContent="Enviando…";
     var detalle=pedido.lineas.map(function(x){return "«"+x.nombre+"» "+x.tam+" x "+x.cant+" = "+f(x.precio*x.cant);}).join("\n")+"\nEnvío: "+(pedido.envio?f(pedido.envio):"gratis");
     try{await enviarForm("pedido",{numero:pedido.numero,total:f(pedido.total),nombre:pedido.cliente.nombre,email:pedido.cliente.email,telefono:pedido.cliente.telefono,direccion:pedido.cliente.direccion,cp:pedido.cliente.cp,ciudad:pedido.cliente.ciudad,provincia:pedido.cliente.provincia,notas:pedido.cliente.notas,detalle:detalle,ejemplo:pedido.ejemplo?"Sí (láminas de ejemplo)":"No"});pedido.guardado=true;}
-    catch(ex){btn.disabled=false;btn.textContent="Hacer pedido · "+f(t.total);er.textContent="No se ha podido enviar el pedido. Revisa tu conexión y vuelve a intentarlo, o escríbeme por Instagram.";er.hidden=false;return;}
+    catch(ex){btn.disabled=false;btn.textContent="Hacer pedido · "+f(t.total);er.textContent="No se ha podido enviar el pedido (error: "+((ex&&ex.codigo)||"desconocido")+"). Vuelve a intentarlo en un momento o escríbeme por Instagram.";er.hidden=false;return;}
     ultimoPedido=pedido;carrito=[];guardar();location.hash="#pedido-hecho";
   });
 }
@@ -605,7 +601,7 @@ aplicar();ruta();
 function enviarForm(nombre,datos){
   var cuerpo=new URLSearchParams();cuerpo.append("form-name",nombre);
   Object.keys(datos).forEach(function(k){cuerpo.append(k,datos[k]==null?"":String(datos[k]));});
-  return fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:cuerpo.toString()}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);});
+  return fetch("/__forms.html",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:cuerpo.toString()}).then(function(r){if(!r.ok){var e=new Error("HTTP "+r.status);e.codigo=r.status;throw e;}},function(){var e=new Error("red");e.codigo="sin conexión";throw e;});
 }
 // ---------- Carga de láminas y ajustes (los edita Laura desde /admin) ----------
 function n2(v){var n=typeof v==="number"?v:Number(String(v==null?"":v).replace(",","."));return isFinite(n)&&n>0?n:null;}
